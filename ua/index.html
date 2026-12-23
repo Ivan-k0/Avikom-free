@@ -128,6 +128,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml"/>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
   <script src="../prices.js" defer></script>
+  <script src="../hours.js" defer></script>
   <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{--red:#c0392b;--dark:#1a1a1a;--gray:#f5f5f5;--text:#333;--border:#ddd;--gold:#e67e22;}
@@ -172,6 +173,21 @@ nav a:hover{color:var(--red);}
 .hero-stats{display:flex;gap:32px;margin-top:48px;flex-wrap:nowrap;justify-content:flex-start;align-items:flex-start;}
 .hero-stat .num{font-family:'Oswald',sans-serif;font-size:36px;font-weight:700;color:var(--red);line-height:1;}
 .hero-stat .label{font-size:12px;color:rgba(255,255,255,0.65);margin-top:4px;white-space:normal;line-height:1.3;}
+/* Часы работы в шапке (см. hours.js) */
+.hours-dot{width:9px;height:9px;border-radius:50%;flex:none;background:#3ecf6e;}
+.is-lunch .hours-dot{background:#f0a63a;}
+.is-closed .hours-dot{background:#ef6351;}
+.hero-btns.for-dayoff,.hours-note{display:none;}
+.day-off .hero-btns.for-workday{display:none;}
+.day-off .hero-btns.for-dayoff{display:flex;}
+.day-off .hours-note{display:block;margin-top:12px;font-size:14px;color:rgba(255,255,255,0.8);}
+.hero .btn-outline{background:transparent !important;border:2px solid rgba(255,255,255,0.6);}
+.hero-info{display:flex;gap:14px 40px;flex-wrap:wrap;margin-top:32px;padding-top:22px;border-top:1px solid rgba(255,255,255,0.22);font-size:15px;line-height:1.5;}
+.hero-info small{display:block;font-size:13px;color:rgba(255,255,255,0.65);}
+.hero-info a{text-decoration:underline;text-underline-offset:3px;}
+.hero-info + .hero-stats{margin-top:32px;}
+.for-dayoff button.btn-primary{border:2px solid var(--red);}
+@media(max-width:768px){.hero-info{flex-direction:column;}.hero-stats .hero-stat:first-child{flex:1.35;}}
 section{padding:60px 20px;}
 .container{max-width:1100px;margin:0 auto;}
 .section-title{font-family:'Oswald',sans-serif;font-size:clamp(24px,3vw,36px);font-weight:700;margin-bottom:8px;color:#1a1a1a !important;}
@@ -535,15 +551,24 @@ function closeModal(){var m=document.getElementById('callbackModal');if(m){m.cla
 </header>
 <section class="hero" style="background:linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.72)),url('../img/hero.webp') center/cover no-repeat">
   <div class="hero-inner">
-    <div class="hero-badge">⚙ Працюємо 1998 · Без вихідних!</div>
+    <div class="hero-badge" id="hours-badge"><i class="hours-dot"></i><span class="hours-text">Пн–Пт 8:30–17:00</span></div>
     <h1>Прийом <em>кольорового</em> і чорного металобрухту в Одесі</h1>
     <p class="hero-desc">Купуємо <a href="med.html" style="color:var(--red);font-weight:700;">мідь</a>, <a href="alyuminiy.html" style="color:var(--red);font-weight:700;">алюміній</a>, <a href="latun.html" style="color:var(--red);font-weight:700;">латунь</a>, <a href="nerzhavejka.html" style="color:var(--red);font-weight:700;">нержавійку</a> і чорний брухт за найвищими цінами.</p>
-    <div class="hero-btns">
+    <div class="hero-btns for-workday">
       <a class="btn-primary" href="tel:+380503179317">📞 Зателефонувати зараз</a>
       <button class="btn-primary" onclick="openModal()" style="background:transparent;border:2px solid rgba(255,255,255,0.6);">Передзвоніть мені</button>
     </div>
+    <div class="hero-btns for-dayoff">
+      <button class="btn-primary" onclick="openModal()">Залишити заявку</button>
+      <a class="btn-primary btn-outline" href="https://t.me/Spiritus_est" target="_blank" rel="noopener">Написати в Telegram</a>
+    </div>
+    <p class="hours-note" id="hours-note"></p>
+    <div class="hero-info">
+      <div>🕐 <strong>Пн–Пт 8:30–17:00</strong><small>Обід 12:00–13:00. Сб і Нд вихідний</small></div>
+      <div>📍 <strong>вул. Олега Андрійця 9а</strong><small><a href="https://maps.app.goo.gl/JZZBwJDVevzHQt7YA" target="_blank" rel="noopener">Побудувати маршрут</a></small></div>
+    </div>
     <div class="hero-stats">
-      <div class="hero-stat"><div class="num">25+</div><div class="label">Років на ринку</div></div>
+      <div class="hero-stat"><div class="num" id="hero-years">28 років</div><div class="label">На ринку, з 1998 року</div></div>
       <div class="hero-stat"><div class="num">300+</div><div class="label">Партнерів</div></div>
       <div class="hero-stat"><div class="num">100+</div><div class="label">кг — ціни від</div></div>
     </div>
@@ -695,7 +720,7 @@ function closeModal(){var m=document.getElementById('callbackModal');if(m){m.cla
         <ul>
           <li><span class="icon">📍</span><span><strong>Адреса:</strong><br>г. Одесса, ул. Олега Андрійця 9а<br><small style="color:#888;">(2-й Чапаевский пер. 9а)</small></span></li>
           <li><span class="icon">📞</span><span><a href="tel:+380937277912" style="color:var(--red);">093 727 79 12</a> — Євген<br><a href="tel:+380503179317" style="color:var(--red);">050 317 93 17</a> — Іван</span></li>
-          <li><span class="icon">🕐</span><span><strong>Режим роботи:</strong><br>Пн–Пт: 8:30–17:00, обід 12–13<br><span style="color:#c0392b;font-weight:700;">Без вихідних!</span></span></li>
+          <li><span class="icon">🕐</span><span><strong>Режим роботи:</strong><br>Пн–Пт: 8:30–17:00, обід 12–13<br><span>Сб, Нд — вихідний</span></span></li>
         </ul>
         <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
           <a class="btn-primary" href="tel:+380503179317">📞 Зателефонувати</a>
@@ -759,7 +784,7 @@ function closeModal(){var m=document.getElementById('callbackModal');if(m){m.cla
       <a href="tel:+380503179317">📞 050 317 93 17 — Іван</a>
       <a href="tel:+380937277912">📞 093 727 79 12 — Євген</a>
       <p>🕐 Пн–Пт: 8:30–17:00</p>
-      <p style="color:#c0392b;font-weight:700;">Без вихідних!</p>
+      <p>Сб, Нд — вихідний</p>
     </div>
   </div>
   <div class="footer-bottom">
