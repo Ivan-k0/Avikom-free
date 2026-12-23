@@ -72,10 +72,11 @@ def repl_data_price_num(m):
     return f"{open_tag}{PRICES[key]}{close_tag}"
 
 def repl_data_price_weight(m):
-    """data-price-weight="key,minKg,maxKg" -> money for one item, rounded to 5."""
+    """data-price-weight="key,minKg,maxKg" -> money for one item, rounded to 5 (small sums to 1)."""
     open_tag, spec, content, close_tag = m.group(1), m.group(2), m.group(3), m.group(4)
     key, lo, hi = [x.strip() for x in spec.split(",")]
-    lo, hi = (int(5 * round(float(k) * PRICES[key] / 5)) for k in (lo, hi))
+    step = 5 if float(lo) * PRICES[key] >= 100 else 1
+    lo, hi = (int(step * round(float(k) * PRICES[key] / step)) for k in (lo, hi))
     unit = " UAH" if "UAH" in content else " грн"
     return f"{open_tag}{lo}–{hi}{unit}{close_tag}"
 

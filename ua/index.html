@@ -341,7 +341,7 @@ footer{background:var(--dark);color:rgba(255,255,255,0.7);padding:48px 20px 24px
 </style>
 <script>
 function openModal(){var m=document.getElementById('callbackModal');if(m){m.classList.add('active');document.body.style.overflow='hidden';}}
-function closeModal(){var m=document.getElementById('callbackModal');if(m){m.classList.remove('active');document.body.style.overflow='';}setTimeout(function(){var f=document.getElementById('modalForm');var s=document.getElementById('modalSuccess');if(f)f.style.display='';if(s)s.style.display='none';var b=document.getElementById('cb-submit');if(b){b.disabled=false;b.textContent='📞 Жду звонка';}['cb-name','cb-phone','cb-comment'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});},300);}
+function closeModal(){var m=document.getElementById('callbackModal');if(m){m.classList.remove('active');document.body.style.overflow='';}setTimeout(function(){var f=document.getElementById('modalForm');var s=document.getElementById('modalSuccess');if(f)f.style.display='';if(s)s.style.display='none';var b=document.getElementById('cb-submit');if(b){b.disabled=false;b.textContent='📞 Чекаю дзвінка';}['cb-name','cb-phone','cb-comment'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});},300);}
 </script>
 
   <style>
@@ -486,27 +486,29 @@ function closeModal(){var m=document.getElementById('callbackModal');if(m){m.cla
     }
   </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://metal-avikom.com.ua/ua/", "primaryImageOfPage": {"@type": "ImageObject", "url": "https://metal-avikom.com.ua/img/hero.jpg", "width": 1400, "height": 1050}}</script>
+<link rel="stylesheet" href="/site.css">
+<script src="/forms.js"></script>
 </head>
 <body>
 <div class="modal-overlay" id="callbackModal">
   <div class="modal">
     <button class="modal-close" onclick="closeModal()">✕</button>
     <div id="modalForm">
-      <h3>Перезвоним вам</h3>
-      <p>Оставьте имя и номер — свяжемся в течение 15 минут</p>
-      <div class="modal-field"><label>Ваше имя</label><input type="text" id="cb-name" placeholder="Имя"/></div>
-      <div class="modal-field"><label>Номер телефона *</label><input type="tel" id="cb-phone" placeholder="+380 __ ___ __ __"/></div>
-      <div class="modal-field"><label>Комментарий</label><textarea id="cb-comment" placeholder="Что хотите сдать?"></textarea></div>
-      <button class="modal-submit" id="cb-submit" onclick="sendCallback()">📞 Жду звонка</button>
+      <h3>Передзвонимо вам</h3>
+      <p>Залиште ім'я та номер — зв'яжемося протягом 15 хвилин</p>
+      <div class="modal-field"><label>Ваше ім'я</label><input type="text" id="cb-name" placeholder="Ім'я"/></div>
+      <div class="modal-field"><label>Номер телефону *</label><input type="tel" id="cb-phone" placeholder="+380 __ ___ __ __"/></div>
+      <div class="modal-field"><label>Коментар</label><textarea id="cb-comment" placeholder="Що хочете здати?"></textarea></div>
+      <button class="modal-submit" id="cb-submit" onclick="sendCallback()">📞 Чекаю дзвінка</button>
     </div>
     <div id="modalSuccess" class="modal-success" style="display:none;">
-      <div class="check">✅</div><h4>Заявка принята!</h4><p>Перезвоним в ближайшее время!</p>
+      <div class="check">✅</div><h4>Заявку прийнято!</h4><p>Передзвонимо найближчим часом!</p>
     </div>
   </div>
 </div>
 <header>
   <div class="header-inner">
-    <a class="logo" href="/">АВТО-ВИКОМ</a>
+    <a class="logo" href="/ua/">АВТО-ВИКОМ</a>
     <nav>
       <a href="/ua/#prices">Ціни</a>
       <a href="/ua/catalog/">Каталог</a>
@@ -519,8 +521,8 @@ function closeModal(){var m=document.getElementById('callbackModal');if(m){m.cla
     </nav>
     <div class="lang-switch">
       <a href="/" class="">RU</a><span style="color:#ddd;font-size:10px;">|</span>
-      <a href="../ua/index.html" class="active">UA</a><span style="color:#ddd;font-size:10px;">|</span>
-      <a href="../en/index.html" class="">EN</a>
+      <a href="/ua/" class="active">UA</a><span style="color:#ddd;font-size:10px;">|</span>
+      <a href="/en/" class="">EN</a>
     </div>
     <button class="burger" id="burger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
   </div>
@@ -534,8 +536,8 @@ function closeModal(){var m=document.getElementById('callbackModal');if(m){m.cla
     <a href="/ua/#faq" onclick="closeMenu()">FAQ</a>
     <div style="padding:8px 16px;display:flex;gap:16px;justify-content:center;font-size:14px;font-weight:700;border-top:1px solid #eee;margin-top:4px;">
       <a href="/" style="color:#555;">RU</a>
-      <a href="../ua/index.html" style="color:#c0392b;">UA</a>
-      <a href="../en/index.html" style="color:#555;">EN</a>
+      <a href="/ua/" style="color:#c0392b;">UA</a>
+      <a href="/en/" style="color:#555;">EN</a>
     </div>
     <div class="m-actions">
       <a class="m-call" href="tel:+380503179317">📞 050 317 93 17</a>
@@ -575,7 +577,7 @@ function closeModal(){var m=document.getElementById('callbackModal');if(m){m.cla
     <div class="divider"></div>
     <p class="section-sub">Оптові ціни від <span id="today-date"></span>. Уточнюйте по телефону або в Telegram — ціни оновлюються щодня.</p>
     <script>var d=new Date();document.getElementById("today-date").textContent=("0"+d.getDate()).slice(-2)+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+d.getFullYear();</script>
-    <div style="text-align:center;"><a class="tg-btn" href="https://t.me/avikom1998" target="_blank"><svg width="22" height="22" viewBox="0 0 24 24" fill="#229ED9"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 13.617l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.942z"/></svg> Актуальні ціни в Telegram</a></div>
+    <div style="text-align:center;"><a class="tg-btn" href="https://t.me/avikom1998" target="_blank"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 13.617l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.942z"/></svg> Актуальні ціни в Telegram</a></div>
     <div class="price-table-wrap">
   <div class="price-col">
     <div class="ptable-head"><a href="../alyuminiy.html">🔩 Алюміній <span style="opacity:0.6;font-size:11px;">детальніше →</span></a></div>
@@ -662,17 +664,17 @@ function closeModal(){var m=document.getElementById('callbackModal');if(m){m.cla
     <div class="section-title">Наші <span>фото</span></div>
     <div class="divider"></div>
     <p class="section-sub">Територія складу, обладнання та робота з металобрухтом</p>
-    <div class="gallery-grid"><div class="gallery-item"><img src="../img/copper1.webp" alt="Медная катанка — приём меди в Одессе" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
-<div class="gallery-item"><img src="../img/copper2.webp" alt="Медный кабель и проволока" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
-<div class="gallery-item"><img src="../img/brass1.webp" alt="Латунь — фитинги и арматура" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
-<div class="gallery-item"><img src="../img/brass2.webp" alt="Латунные шестерни и литьё" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
-<div class="gallery-item"><img src="../img/alu_shav.webp" alt="Алюминиевая стружка" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
-<div class="gallery-item"><img src="../img/alu_mix.webp" alt="Алюминий микс — приём лома" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
-<div class="gallery-item"><img src="../img/cans.webp" alt="Алюминиевая банка прессованная" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
-<div class="gallery-item"><img src="../img/akb.webp" alt="Приём аккумуляторов АКБ" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
-<div class="gallery-item"><img src="../img/warehouse1.webp" alt="Территория склада — погрузчик" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
-<div class="gallery-item"><img src="../img/sparks.webp" alt="Работа на складе Авто-Виком" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
-<div class="gallery-item"><img src="../img/crane.webp" alt="Погрузка металлолома краном" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
+    <div class="gallery-grid"><div class="gallery-item"><img src="../img/copper1.webp" alt="Мідна катанка — прийом міді в Одесі" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
+<div class="gallery-item"><img src="../img/copper2.webp" alt="Мідний кабель і дріт" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
+<div class="gallery-item"><img src="../img/brass1.webp" alt="Латунь — фітинги та арматура" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
+<div class="gallery-item"><img src="../img/brass2.webp" alt="Латунні шестерні та лиття" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
+<div class="gallery-item"><img src="../img/alu_shav.webp" alt="Алюмінієва стружка" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
+<div class="gallery-item"><img src="../img/alu_mix.webp" alt="Алюміній мікс — прийом брухту" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
+<div class="gallery-item"><img src="../img/cans.webp" alt="Алюмінієва банка пресована" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
+<div class="gallery-item"><img src="../img/akb.webp" alt="Прийом акумуляторів АКБ" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
+<div class="gallery-item"><img src="../img/warehouse1.webp" alt="Територія складу — навантажувач" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
+<div class="gallery-item"><img src="../img/sparks.webp" alt="Робота на складі Авто-Віком" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
+<div class="gallery-item"><img src="../img/crane.webp" alt="Завантаження металобрухту краном" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
 <div class="gallery-item"><img src="../img/truck-loading.webp" alt="Завантаження металобрухту — Авто-Віком" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div></div>
   </div>
 </section>
@@ -785,7 +787,7 @@ function closeModal(){var m=document.getElementById('callbackModal');if(m){m.cla
   <div class="footer-bottom">
     <span>© 2026 ПП Авто-Виком.</span>
     <span>Прийом металобрухту в Одесі</span>
-    <span><a href="https://www.flaticon.com/ru/free-icons/-" title="Связаться с нами иконки" style="color:rgba(255,255,255,0.35);text-decoration:underline;">Связаться с нами иконки от Uniconlabs - Flaticon</a></span>
+    <span><a href="https://www.flaticon.com/ru/free-icons/-" title="Зв'язатися з нами іконки" style="color:rgba(255,255,255,0.35);text-decoration:underline;">Зв'язатися з нами іконки від Uniconlabs - Flaticon</a></span>
   </div>
 </footer>
 <div class="float-btns" id="floatBtns">
@@ -796,28 +798,28 @@ function closeModal(){var m=document.getElementById('callbackModal');if(m){m.cla
   </div>
   <button class="fb fb-toggle" id="fbToggle" onclick="toggleFbMenu()">
     <span class="fb-combo">
-      <img class="fb-mail-part" src="/img/fb-contact-icon.png" alt="Связаться с нами" width="32" height="32"/>
-      <img class="fb-phone-part" src="/img/fb-phone-icon.png" alt="Позвонить" width="32" height="32"/>
+      <img class="fb-mail-part" src="/img/fb-contact-icon.png" alt="Зв'язатися з нами" width="32" height="32"/>
+      <img class="fb-phone-part" src="/img/fb-phone-icon.png" alt="Зателефонувати" width="32" height="32"/>
       <span class="fb-badge"></span>
     </span>
   </button>
   <div class="fb-close-wrap" id="fbCloseWrap">
     <div class="fb-close-line"></div>
-    <button class="fb-close-btn" onclick="toggleFbMenu()" aria-label="Закрыть">
+    <button class="fb-close-btn" onclick="toggleFbMenu()" aria-label="Закрити">
       <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
   </div>
 </div>
 <script>
 window.openModal=function(){var m=document.getElementById('callbackModal');if(m){m.classList.add('active');document.body.style.overflow='hidden';}};
-window.closeModal=function(){var m=document.getElementById('callbackModal');if(m){m.classList.remove('active');document.body.style.overflow='';}setTimeout(function(){var f=document.getElementById('modalForm');var s=document.getElementById('modalSuccess');if(f)f.style.display='';if(s)s.style.display='none';var b=document.getElementById('cb-submit');if(b){b.disabled=false;b.textContent='📞 Жду звонка';}['cb-name','cb-phone','cb-comment'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});},300);};
+window.closeModal=function(){var m=document.getElementById('callbackModal');if(m){m.classList.remove('active');document.body.style.overflow='';}setTimeout(function(){var f=document.getElementById('modalForm');var s=document.getElementById('modalSuccess');if(f)f.style.display='';if(s)s.style.display='none';var b=document.getElementById('cb-submit');if(b){b.disabled=false;b.textContent='📞 Чекаю дзвінка';}['cb-name','cb-phone','cb-comment'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});},300);};
 function sendCallback(){
   var n=document.getElementById('cb-name').value.trim();
   var p=document.getElementById('cb-phone').value.trim();
   var cm=document.getElementById('cb-comment').value.trim();
   if(!p){document.getElementById('cb-phone').style.borderColor='#c0392b';document.getElementById('cb-phone').focus();return;}
   var btn=document.getElementById('cb-submit');
-  btn.disabled=true; btn.textContent='Отправляем...';
+  btn.disabled=true; btn.textContent='Надсилаємо...';
   var now=new Date().toLocaleString('ru-UA',{timeZone:'Europe/Kiev'});
   var txt='Заявка: Перезвонить\n\nИмя: '+(n||'-')+'\nТел: '+p+'\nКомм: '+(cm||'-')+'\nВремя: '+now;
   var xhr=new XMLHttpRequest();
@@ -830,14 +832,12 @@ function sendCallback(){
         document.getElementById('modalForm').style.display='none';
         document.getElementById('modalSuccess').style.display='block';
       }else{
-        btn.disabled=false; btn.textContent='Жду звонка';
-        alert('Ошибка отправки. Позвоните: 050 317 93 17');
+        btn.disabled=false; btn.textContent='Чекаю дзвінка';
       }
-    }catch(e){btn.disabled=false; btn.textContent='Жду звонка';}
+    }catch(e){btn.disabled=false; btn.textContent='Чекаю дзвінка';}
   };
   xhr.onerror=function(){
-    btn.disabled=false; btn.textContent='Жду звонка';
-    alert('Нет соединения. Позвоните: 050 317 93 17');
+    btn.disabled=false; btn.textContent='Чекаю дзвінка';
   };
   xhr.send(JSON.stringify({text:txt}));
 }

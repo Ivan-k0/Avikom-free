@@ -1,0 +1,50 @@
+/* Общие правки для всех страниц и языков. Подключается последним. */
+
+/* Планшет: меню с кнопкой и языками не помещается в строку, показываем «бургер» */
+.btn-hdr{white-space:nowrap;}
+@media(max-width:860px){
+  .header-inner nav,.header-inner .btn-hdr{display:none;}
+  .burger{display:flex;}
+}
+
+/* Узкие телефоны: шаги «Как сдать» не должны раздвигать страницу */
+.cat-main,.cat-sidebar,.step-c{min-width:0;}
+@media(max-width:400px){
+  .steps-row{gap:10px;}
+  .step-c{padding:14px 8px;}
+}
+
+/* Красный текст на тёмном фоне: светлее, чтобы цены и ссылки легко читались */
+.types-box ul li .price,.seo-table td:last-child,.breadcrumb a,.section-title span,.lang-switch a.active,
+.seo-body a[style*="var(--red)"],.faq-a a[style*="var(--red)"],div[style*="font-weight:700;color:var(--red)"],
+.hero h1 em,.hero-stat .num,.reviews-badge-score{color:#ec5f50 !important;}
+.lang-switch a.active{background:#333 !important;}
+
+/* Главная: «от 2 грн/кг» в одну строку */
+.ptable-row>span:not(:first-child){white-space:nowrap;flex-shrink:0;}
+.ptable-row span span{display:inline !important;flex:none !important;margin:0;padding:0;color:inherit !important;}
+
+/* Ссылки в тексте главной и метка «0% засор» */
+a[style*="color:var(--red)"]{color:#ec5f50 !important;}
+.ptable-row span[style*="background:#2d5a2d"]{color:#b9e6b9 !important;}
+.ptable-row span[style*="background:#444"]{color:#ddd !important;}
+
+/* Мобильное меню: оба номера видны и в одну строку */
+.mobile-menu a.m-call{color:#fff !important;padding:11px 4px;letter-spacing:0;font-size:14px;white-space:nowrap;}
+.mobile-menu a.m-call[style*="#e67e22"]{color:#1a1a1a !important;}
+
+/* Списки: жирное слово и текст идут одной строкой, а не узкими колонками */
+.seo-body ul li{display:block;position:relative;padding-left:24px;}
+.seo-body ul li::before{position:absolute;left:0;top:8px;margin:0;}
+
+/* Вертикальные фото не занимают весь экран, целиком открываются по нажатию */
+.cat-photo{max-height:520px;object-fit:cover;}
+
+/* Компьютер: шапка, заголовок и текст стоят по одной линии */
+@media(min-width:1141px){
+  .cat-hero>div{padding-left:20px;padding-right:20px;}
+  body:has(.hero) .header-inner{max-width:1140px;}
+}
+
+.form-error{margin-top:12px;font-size:14px;line-height:1.5;color:#ff9d92 !important;}
+.form-error a{color:#fff;font-weight:700;white-space:nowrap;}

@@ -304,7 +304,7 @@ footer{background:var(--dark);color:rgba(255,255,255,0.7);padding:48px 20px 24px
 </style>
 <script>
 function openModal(){var m=document.getElementById('callbackModal');if(m){m.classList.add('active');document.body.style.overflow='hidden';}}
-function closeModal(){var m=document.getElementById('callbackModal');if(m){m.classList.remove('active');document.body.style.overflow='';}setTimeout(function(){var f=document.getElementById('modalForm');var s=document.getElementById('modalSuccess');if(f)f.style.display='';if(s)s.style.display='none';var b=document.getElementById('cb-submit');if(b){b.disabled=false;b.textContent='📞 Жду звонка';}['cb-name','cb-phone','cb-comment'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});},300);}
+function closeModal(){var m=document.getElementById('callbackModal');if(m){m.classList.remove('active');document.body.style.overflow='';}setTimeout(function(){var f=document.getElementById('modalForm');var s=document.getElementById('modalSuccess');if(f)f.style.display='';if(s)s.style.display='none';var b=document.getElementById('cb-submit');if(b){b.disabled=false;b.textContent='📞 Call me back';}['cb-name','cb-phone','cb-comment'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});},300);}
 </script>
 
   <style>
@@ -443,27 +443,29 @@ function closeModal(){var m=document.getElementById('callbackModal');if(m){m.cla
     }
   </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://metal-avikom.com.ua/en/", "primaryImageOfPage": {"@type": "ImageObject", "url": "https://metal-avikom.com.ua/img/hero.jpg", "width": 1400, "height": 1050}}</script>
+<link rel="stylesheet" href="/site.css">
+<script src="/forms.js"></script>
 </head>
 <body>
 <div class="modal-overlay" id="callbackModal">
   <div class="modal">
     <button class="modal-close" onclick="closeModal()">✕</button>
     <div id="modalForm">
-      <h3>Перезвоним вам</h3>
-      <p>Оставьте имя и номер — свяжемся в течение 15 минут</p>
-      <div class="modal-field"><label>Ваше имя</label><input type="text" id="cb-name" placeholder="Имя"/></div>
-      <div class="modal-field"><label>Номер телефона *</label><input type="tel" id="cb-phone" placeholder="+380 __ ___ __ __"/></div>
-      <div class="modal-field"><label>Комментарий</label><textarea id="cb-comment" placeholder="Что хотите сдать?"></textarea></div>
-      <button class="modal-submit" id="cb-submit" onclick="sendCallback()">📞 Жду звонка</button>
+      <h3>We will call you back</h3>
+      <p>Leave your name and number, we will call within 15 minutes</p>
+      <div class="modal-field"><label>Your name</label><input type="text" id="cb-name" placeholder="Name"/></div>
+      <div class="modal-field"><label>Phone number *</label><input type="tel" id="cb-phone" placeholder="+380 __ ___ __ __"/></div>
+      <div class="modal-field"><label>Comment</label><textarea id="cb-comment" placeholder="What would you like to sell?"></textarea></div>
+      <button class="modal-submit" id="cb-submit" onclick="sendCallback()">📞 Call me back</button>
     </div>
     <div id="modalSuccess" class="modal-success" style="display:none;">
-      <div class="check">✅</div><h4>Заявка принята!</h4><p>Перезвоним в ближайшее время!</p>
+      <div class="check">✅</div><h4>Request received!</h4><p>We will call you back soon!</p>
     </div>
   </div>
 </div>
 <header>
   <div class="header-inner">
-    <a class="logo" href="/">АВТО-ВИКОМ</a>
+    <a class="logo" href="/en/">АВТО-ВИКОМ</a>
     <nav>
       <a href="/en/#prices">Prices</a>
       <a href="/en/catalog/">Catalog</a>
@@ -476,8 +478,8 @@ function closeModal(){var m=document.getElementById('callbackModal');if(m){m.cla
     </nav>
     <div class="lang-switch">
       <a href="/" class="">RU</a><span style="color:#ddd;font-size:10px;">|</span>
-      <a href="../ua/index.html" class="">UA</a><span style="color:#ddd;font-size:10px;">|</span>
-      <a href="../" class="active">EN</a>
+      <a href="/ua/" class="">UA</a><span style="color:#ddd;font-size:10px;">|</span>
+      <a href="/en/" class="active">EN</a>
     </div>
     <button class="burger" id="burger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
   </div>
@@ -491,8 +493,8 @@ function closeModal(){var m=document.getElementById('callbackModal');if(m){m.cla
     <a href="/en/#faq" onclick="closeMenu()">FAQ</a>
     <div style="padding:8px 16px;display:flex;gap:16px;justify-content:center;font-size:14px;font-weight:700;border-top:1px solid #eee;margin-top:4px;">
       <a href="/" style="color:#555;">RU</a>
-      <a href="../ua/index.html" style="color:#555;">UA</a>
-      <a href="../" style="color:#c0392b;">EN</a>
+      <a href="/ua/" style="color:#555;">UA</a>
+      <a href="/en/" style="color:#c0392b;">EN</a>
     </div>
     <div class="m-actions">
       <a class="m-call" href="tel:+380503179317">📞 050 317 93 17</a>
@@ -532,7 +534,7 @@ function closeModal(){var m=document.getElementById('callbackModal');if(m){m.cla
     <div class="divider"></div>
     <p class="section-sub">Wholesale prices from <span id="today-date"></span>. Prices change daily — check Telegram or call us.</p>
     <script>var d=new Date();document.getElementById("today-date").textContent=("0"+d.getDate()).slice(-2)+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+d.getFullYear();</script>
-    <div style="text-align:center;"><a class="tg-btn" href="https://t.me/avikom1998" target="_blank"><svg width="22" height="22" viewBox="0 0 24 24" fill="#229ED9"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 13.617l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.942z"/></svg> Live Prices on Telegram</a></div>
+    <div style="text-align:center;"><a class="tg-btn" href="https://t.me/avikom1998" target="_blank"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 13.617l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.942z"/></svg> Live Prices on Telegram</a></div>
     <div class="price-table-wrap">
   <div class="price-col">
     <div class="ptable-head"><a href="alyuminiy.html">🔩 Aluminium <span style="opacity:0.6;font-size:11px;">details →</span></a></div>
@@ -546,7 +548,7 @@ function closeModal(){var m=document.getElementById('callbackModal');if(m){m.cla
     <div class="ptable-row"><span>Magnesium</span><span data-price="mag">40 UAH/kg</span><span style="display:inline-block;background:#444;color:#ccc;font-size:10px;font-weight:600;padding:2px 6px;border-radius:3px;margin-left:6px;vertical-align:middle;letter-spacing:0.3px;">-1%</span></div>
     <div class="ptable-head"><a href="med.html">🟤 Copper <span style="opacity:0.6;font-size:11px;">details →</span></a></div>
     <div class="ptable-row ptable-hot"><span>Copper</span><span data-price="med" style="color:var(--gold);font-weight:700;">480 UAH/kg</span><span style="display:inline-block;background:#444;color:#ccc;font-size:10px;font-weight:600;padding:2px 6px;border-radius:3px;margin-left:6px;vertical-align:middle;letter-spacing:0.3px;">-0.5%</span></div>
-    <div class="ptable-row ptable-hot"><span>Copper bright</span><span data-price="med_blesk" style="color:var(--gold);font-weight:700;">500 UAH/kg</span><span style="display:inline-block;background:#2d5a2d;color:#7dbd7d;font-size:10px;font-weight:600;padding:2px 6px;border-radius:3px;margin-left:6px;vertical-align:middle;letter-spacing:0.3px;">0% засор</span></div>
+    <div class="ptable-row ptable-hot"><span>Copper bright</span><span data-price="med_blesk" style="color:var(--gold);font-weight:700;">500 UAH/kg</span><span style="display:inline-block;background:#2d5a2d;color:#7dbd7d;font-size:10px;font-weight:600;padding:2px 6px;border-radius:3px;margin-left:6px;vertical-align:middle;letter-spacing:0.3px;">0% waste</span></div>
     <div class="ptable-row"><span>Cable (insulated)</span><span>150–250 UAH/kg</span></div>
     <div class="ptable-head"><a href="latun.html">🔶 Brass <span style="opacity:0.6;font-size:11px;">details →</span></a></div>
     <div class="ptable-row"><span>Brass</span><span data-price="latun">306 UAH/kg</span><span style="display:inline-block;background:#444;color:#ccc;font-size:10px;font-weight:600;padding:2px 6px;border-radius:3px;margin-left:6px;vertical-align:middle;letter-spacing:0.3px;">-1%</span></div>
@@ -568,7 +570,7 @@ function closeModal(){var m=document.getElementById('callbackModal');if(m){m.cla
     <div class="ptable-row"><span>Lead</span><span data-price="svinec">67 UAH/kg</span><span style="display:inline-block;background:#444;color:#ccc;font-size:10px;font-weight:600;padding:2px 6px;border-radius:3px;margin-left:6px;vertical-align:middle;letter-spacing:0.3px;">-1%</span></div>
     <div class="ptable-row"><span>Titanium</span><span data-price="titan">76 UAH/kg</span><span style="display:inline-block;background:#444;color:#ccc;font-size:10px;font-weight:600;padding:2px 6px;border-radius:3px;margin-left:6px;vertical-align:middle;letter-spacing:0.3px;">-1%</span></div>
     <div class="ptable-head"><a href="cherniy-lom.html">⚫ Ferrous Scrap <span style="opacity:0.6;font-size:11px;">details →</span></a></div>
-    <div class="ptable-row"><span>Ferrous scrap (steel, iron)</span><span>from 4 UAH/kg<em>, depends on volume</em></span></div>
+    <div class="ptable-row"><span>Ferrous scrap (steel, iron)</span><span>from <span data-price-num="chern_lom">2</span> UAH/kg<em>, depends on volume</em></span></div>
   
 </div>
 </div>
@@ -618,17 +620,17 @@ function closeModal(){var m=document.getElementById('callbackModal');if(m){m.cla
     <div class="section-title">Our <span>Gallery</span></div>
     <div class="divider"></div>
     <p class="section-sub">Our warehouse, equipment and scrap metal operations</p>
-    <div class="gallery-grid"><div class="gallery-item"><img src="../img/copper1.webp" alt="Медная катанка — приём меди в Одессе" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
-<div class="gallery-item"><img src="../img/copper2.webp" alt="Медный кабель и проволока" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
-<div class="gallery-item"><img src="../img/brass1.webp" alt="Латунь — фитинги и арматура" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
-<div class="gallery-item"><img src="../img/brass2.webp" alt="Латунные шестерни и литьё" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
-<div class="gallery-item"><img src="../img/alu_shav.webp" alt="Алюминиевая стружка" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
-<div class="gallery-item"><img src="../img/alu_mix.webp" alt="Алюминий микс — приём лома" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
-<div class="gallery-item"><img src="../img/cans.webp" alt="Алюминиевая банка прессованная" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
-<div class="gallery-item"><img src="../img/akb.webp" alt="Приём аккумуляторов АКБ" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
-<div class="gallery-item"><img src="../img/warehouse1.webp" alt="Территория склада — погрузчик" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
-<div class="gallery-item"><img src="../img/sparks.webp" alt="Работа на складе Авто-Виком" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
-<div class="gallery-item"><img src="../img/crane.webp" alt="Погрузка металлолома краном" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
+    <div class="gallery-grid"><div class="gallery-item"><img src="../img/copper1.webp" alt="Copper wire rod, copper buying in Odessa" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
+<div class="gallery-item"><img src="../img/copper2.webp" alt="Copper cable and wire" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
+<div class="gallery-item"><img src="../img/brass1.webp" alt="Brass fittings" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
+<div class="gallery-item"><img src="../img/brass2.webp" alt="Brass gears and castings" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
+<div class="gallery-item"><img src="../img/alu_shav.webp" alt="Aluminium shavings" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
+<div class="gallery-item"><img src="../img/alu_mix.webp" alt="Aluminium mix scrap" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
+<div class="gallery-item"><img src="../img/cans.webp" alt="Pressed aluminium cans" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
+<div class="gallery-item"><img src="../img/akb.webp" alt="Battery buying" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
+<div class="gallery-item"><img src="../img/warehouse1.webp" alt="Warehouse yard, forklift" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
+<div class="gallery-item"><img src="../img/sparks.webp" alt="Work at the Avto-Vikom warehouse" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
+<div class="gallery-item"><img src="../img/crane.webp" alt="Loading scrap metal by crane" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div>
 <div class="gallery-item"><img src="../img/truck-loading.webp" alt="Scrap metal loading — Avto-Vikom" onclick="openLightbox(this)" style="cursor:zoom-in" loading="lazy"></div></div>
   </div>
 </section>
@@ -639,7 +641,7 @@ function closeModal(){var m=document.getElementById('callbackModal');if(m){m.cla
     <div class="map-wrap">
       <div class="map-info">
         <ul>
-          <li><span class="icon">📍</span><span><strong>Address:</strong><br>Odessa, ул. Олега Андрійця 9а<br><small style="color:#888;">(2-й Чапаевский пер. 9а)</small></span></li>
+          <li><span class="icon">📍</span><span><strong>Address:</strong><br>Odessa, Oleha Andriytsya St. 9a<br><small style="color:#888;">(2nd Chapaevsky Lane 9a)</small></span></li>
           <li><span class="icon">📞</span><span><a href="tel:+380937277912" style="color:var(--red);">093 727 79 12</a> — Evgeny<br><a href="tel:+380503179317" style="color:var(--red);">050 317 93 17</a> — Ivan</span></li>
           <li><span class="icon">🕐</span><span><strong>Working Hours:</strong><br>Mon–Fri: 8:30–17:00, lunch 12–13<br><span>Sat, Sun: closed</span></span></li>
         </ul>
@@ -708,9 +710,9 @@ function closeModal(){var m=document.getElementById('callbackModal');if(m){m.cla
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2026 ПП Авто-Виком.</span>
+    <span>© 2026 PE Avto-Vikom.</span>
     <span>Scrap Metal Buying in Odessa</span>
-    <span><a href="https://www.flaticon.com/ru/free-icons/-" title="Связаться с нами иконки" style="color:rgba(255,255,255,0.35);text-decoration:underline;">Связаться с нами иконки от Uniconlabs - Flaticon</a></span>
+    <span><a href="https://www.flaticon.com/ru/free-icons/-" title="Contact icons" style="color:rgba(255,255,255,0.35);text-decoration:underline;">Contact icons by Uniconlabs - Flaticon</a></span>
   </div>
 </footer>
 <div class="float-btns" id="floatBtns">
@@ -721,28 +723,28 @@ function closeModal(){var m=document.getElementById('callbackModal');if(m){m.cla
   </div>
   <button class="fb fb-toggle" id="fbToggle" onclick="toggleFbMenu()">
     <span class="fb-combo">
-      <img class="fb-mail-part" src="/img/fb-contact-icon.png" alt="Связаться с нами" width="32" height="32"/>
-      <img class="fb-phone-part" src="/img/fb-phone-icon.png" alt="Позвонить" width="32" height="32"/>
+      <img class="fb-mail-part" src="/img/fb-contact-icon.png" alt="Contact us" width="32" height="32"/>
+      <img class="fb-phone-part" src="/img/fb-phone-icon.png" alt="Call" width="32" height="32"/>
       <span class="fb-badge"></span>
     </span>
   </button>
   <div class="fb-close-wrap" id="fbCloseWrap">
     <div class="fb-close-line"></div>
-    <button class="fb-close-btn" onclick="toggleFbMenu()" aria-label="Закрыть">
+    <button class="fb-close-btn" onclick="toggleFbMenu()" aria-label="Close">
       <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
   </div>
 </div>
 <script>
 window.openModal=function(){var m=document.getElementById('callbackModal');if(m){m.classList.add('active');document.body.style.overflow='hidden';}};
-window.closeModal=function(){var m=document.getElementById('callbackModal');if(m){m.classList.remove('active');document.body.style.overflow='';}setTimeout(function(){var f=document.getElementById('modalForm');var s=document.getElementById('modalSuccess');if(f)f.style.display='';if(s)s.style.display='none';var b=document.getElementById('cb-submit');if(b){b.disabled=false;b.textContent='📞 Жду звонка';}['cb-name','cb-phone','cb-comment'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});},300);};
+window.closeModal=function(){var m=document.getElementById('callbackModal');if(m){m.classList.remove('active');document.body.style.overflow='';}setTimeout(function(){var f=document.getElementById('modalForm');var s=document.getElementById('modalSuccess');if(f)f.style.display='';if(s)s.style.display='none';var b=document.getElementById('cb-submit');if(b){b.disabled=false;b.textContent='📞 Call me back';}['cb-name','cb-phone','cb-comment'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});},300);};
 function sendCallback(){
   var n=document.getElementById('cb-name').value.trim();
   var p=document.getElementById('cb-phone').value.trim();
   var cm=document.getElementById('cb-comment').value.trim();
   if(!p){document.getElementById('cb-phone').style.borderColor='#c0392b';document.getElementById('cb-phone').focus();return;}
   var btn=document.getElementById('cb-submit');
-  btn.disabled=true; btn.textContent='Отправляем...';
+  btn.disabled=true; btn.textContent='Sending...';
   var now=new Date().toLocaleString('ru-UA',{timeZone:'Europe/Kiev'});
   var txt='Заявка: Перезвонить\n\nИмя: '+(n||'-')+'\nТел: '+p+'\nКомм: '+(cm||'-')+'\nВремя: '+now;
   var xhr=new XMLHttpRequest();
@@ -755,14 +757,12 @@ function sendCallback(){
         document.getElementById('modalForm').style.display='none';
         document.getElementById('modalSuccess').style.display='block';
       }else{
-        btn.disabled=false; btn.textContent='Жду звонка';
-        alert('Ошибка отправки. Позвоните: 050 317 93 17');
+        btn.disabled=false; btn.textContent='Call me back';
       }
-    }catch(e){btn.disabled=false; btn.textContent='Жду звонка';}
+    }catch(e){btn.disabled=false; btn.textContent='Call me back';}
   };
   xhr.onerror=function(){
-    btn.disabled=false; btn.textContent='Жду звонка';
-    alert('Нет соединения. Позвоните: 050 317 93 17');
+    btn.disabled=false; btn.textContent='Call me back';
   };
   xhr.send(JSON.stringify({text:txt}));
 }
