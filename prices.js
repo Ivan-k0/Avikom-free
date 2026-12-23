@@ -1,7 +1,9 @@
 // ═══════════════════════════════════════
 // АВТО-ВИКОМ — Файл цен
 // Меняйте цифры здесь — обновится на всех языках и всех страницах
-// (статический текст на всех страницах подтягивается сюда же автоматически через GitHub Actions)
+// Каждая цена — одно целое число: «titan: 76,». Диапазоны и буквы нельзя.
+// После сохранения GitHub проверяет файл и за 1–2 минуты обновляет страницы.
+// Если в цене ошибка, на сайте остаются прежние цены, а на почту приходит письмо от GitHub.
 // ═══════════════════════════════════════
 var PRICES = {
   // АЛЮМИНИЙ
@@ -42,78 +44,13 @@ var PRICES = {
 
 document.addEventListener('DOMContentLoaded', function() {
 
-  // 1. Обновляем все элементы с data-price
-  document.querySelectorAll('[data-price]').forEach(function(el) {
-    var key = el.getAttribute('data-price');
-    if (PRICES[key] === undefined) return;
-    var val = PRICES[key];
-    var text = el.textContent;
-    var unit = text.indexOf('UAH') !== -1 ? ' UAH/kg' : ' грн/кг';
-    el.textContent = val + unit;
-  });
-
-  // 2. Обновляем элементы с data-price-range (диапазон "МИН–МАКС грн/кг")
-  document.querySelectorAll('[data-price-range]').forEach(function(el) {
-    var keys = el.getAttribute('data-price-range').split(',');
-    if (keys.length < 2) return;
-    var v1 = PRICES[keys[0].trim()];
-    var v2 = PRICES[keys[1].trim()];
-    if (v1 === undefined || v2 === undefined) return;
-    var min = Math.min(v1, v2);
-    var max = Math.max(v1, v2);
-    var text = el.textContent;
-    var unit = text.indexOf('UAH') !== -1 ? ' UAH/kg' : ' грн/кг';
-    el.textContent = min + '–' + max + unit;
-  });
-
-  // 3. Обновляем data-price-mix (медь-микс — показываем метку "-0.5%" как декоративную, число берём как есть)
-  document.querySelectorAll('[data-price-mix]').forEach(function(el) {
-    var key = el.getAttribute('data-price-mix');
-    if (PRICES[key] === undefined) return;
-    var val = PRICES[key];
-    var text = el.textContent;
-    var unit = text.indexOf('UAH') !== -1 ? ' UAH/kg' : ' грн/кг';
-    el.textContent = '-0.5% → ' + val + unit;
-  });
-
-  // 4. Обновляем meta description на страницах меди
-  var metaDesc = document.querySelector('meta[name="description"]');
-  if (metaDesc) {
-    var content = metaDesc.getAttribute('content');
-    // Заменяем паттерны типа "460–470 грн/кг" и "460–470 UAH/kg"
-    content = content.replace(/\d+–\d+\s*грн\/кг/g, PRICES.med + '–' + PRICES.med_blesk + ' грн/кг');
-    content = content.replace(/\d+–\d+\s*UAH\/kg/g, PRICES.med + '–' + PRICES.med_blesk + ' UAH/kg');
-    metaDesc.setAttribute('content', content);
-  }
-
-  // 6. Обновляем "голые" числа внутри предложений (FAQ и т.п.) — без добавления единиц измерения
-  document.querySelectorAll('[data-price-num]').forEach(function(el) {
-    var key = el.getAttribute('data-price-num');
-    if (PRICES[key] === undefined) return;
-    el.textContent = PRICES[key];
-  });
-
-  // 7. Если на странице задан свой шаблон мета-описания (window.buildMetaDescription) — пересобираем его целиком
-  if (typeof window.buildMetaDescription === 'function') {
-    var newDesc = window.buildMetaDescription(PRICES);
-    ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]'].forEach(function(sel) {
-      var el = document.querySelector(sel);
-      if (el) el.setAttribute('content', newDesc);
-    });
-  }
-
-  // 5. Обновляем цену в structured data (JSON-LD Service → offers), синхронизировано с price-badge
+  // Обновляем цену в structured data (JSON-LD Service → offers), синхронизировано с price-badge
   var badge = document.querySelector('.price-badge');
   if (badge) {
+    // Цены берём из текста страницы: его проверяет и обновляет scripts/sync-static-prices.py
+    var nums = (badge.textContent.match(/\d+/g) || []).map(Number);
     var lowVal, highVal;
-    if (badge.hasAttribute('data-price')) {
-      var k = badge.getAttribute('data-price');
-      if (PRICES[k] !== undefined) { lowVal = highVal = PRICES[k]; }
-    } else if (badge.hasAttribute('data-price-range')) {
-      var ks = badge.getAttribute('data-price-range').split(',');
-      var a = PRICES[ks[0].trim()], b = PRICES[ks[1].trim()];
-      if (a !== undefined && b !== undefined) { lowVal = Math.min(a, b); highVal = Math.max(a, b); }
-    }
+    if (nums.length) { lowVal = Math.min.apply(null, nums); highVal = Math.max.apply(null, nums); }
     if (lowVal !== undefined) {
       var tomorrow = new Date();
       tomorrow.setDate(tomorrow.getDate() + 1);

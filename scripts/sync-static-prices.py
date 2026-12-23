@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """
 Syncs the STATIC (pre-JS) text of every [data-price*] element in every HTML
-file to match prices.js — the same transformation prices.js itself performs
-in the browser on DOMContentLoaded, run here at commit-time instead of at
-page-load-time, so anything that reads raw HTML (search crawlers, AI agent
-scanners, curl) sees the same numbers a real visitor's browser would render.
+file, and the meta descriptions, to match prices.js. The pages show exactly
+this static text: nothing overrides prices in the browser.
 
 Runs automatically via .github/workflows/sync-prices.yml on every push that
 touches prices.js. To run by hand: python3 scripts/sync-static-prices.py
@@ -15,14 +13,25 @@ import re, glob, os, sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def load_prices():
+    """Strict on purpose: one bad line stops the sync, so the site keeps its last good prices."""
     text = open(os.path.join(REPO, "prices.js"), encoding="utf-8").read()
-    m = re.search(r"var PRICES\s*=\s*\{(.*?)\};", text, re.S)
+    m = re.search(r"var PRICES\s*=\s*\{(.*?)\n\};", text, re.S)
     if not m:
         sys.exit("Could not find PRICES object in prices.js")
-    body = m.group(1)
-    prices = {}
-    for km in re.finditer(r"(\w+)\s*:\s*(\d+)\s*,?", body):
-        prices[km.group(1)] = int(km.group(2))
+    prices, errors = {}, []
+    for line in m.group(1).split("\n"):
+        code = line.split("//")[0].strip()
+        if not code:
+            continue
+        km = re.fullmatch(r"(\w+)\s*:\s*([1-9]\d{0,4})\s*,?", code)
+        if not km:
+            errors.append(f"  {line.strip()}")
+        elif km.group(1) in prices:
+            errors.append(f"  {line.strip()}  (повтор)")
+        else:
+            prices[km.group(1)] = int(km.group(2))
+    if errors:
+        sys.exit("ОШИБКА В ЦЕНАХ, сайт не обновлён. Нужно одно целое число, например «titan: 76,»:\n" + "\n".join(errors))
     return prices
 
 PRICES = load_prices()
@@ -62,11 +71,29 @@ def repl_data_price_num(m):
         return m.group(0)
     return f"{open_tag}{PRICES[key]}{close_tag}"
 
+def repl_data_price_weight(m):
+    """data-price-weight="key,minKg,maxKg" -> money for one item, rounded to 5."""
+    open_tag, spec, content, close_tag = m.group(1), m.group(2), m.group(3), m.group(4)
+    key, lo, hi = [x.strip() for x in spec.split(",")]
+    lo, hi = (int(5 * round(float(k) * PRICES[key] / 5)) for k in (lo, hi))
+    unit = " UAH" if "UAH" in content else " грн"
+    return f"{open_tag}{lo}–{hi}{unit}{close_tag}"
+
+def sync_meta(text):
+    """Fill the three description tags from the page's own window.buildMetaDescription template."""
+    m = re.search(r"window\.buildMetaDescription = function\(P\) \{\s*return (.*?);\s*\};", text, re.S)
+    if not m:
+        return text
+    desc = "".join(a if k == "" else str(PRICES[k]) for a, k in re.findall(r"'([^']*)'|P\.(\w+)", m.group(1)))
+    return re.sub(r'(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*(")',
+                  lambda x: x.group(1) + desc + x.group(2), text)
+
 PATTERNS = [
     (re.compile(r'(<' + TAG + r'[^>]*\bdata-price="([\w]+)"[^>]*>)([^<]*)(</' + TAG + r'>)'), repl_data_price),
     (re.compile(r'(<' + TAG + r'[^>]*\bdata-price-range="([\w, ]+)"[^>]*>)([^<]*)(</' + TAG + r'>)'), repl_data_price_range),
     (re.compile(r'(<' + TAG + r'[^>]*\bdata-price-mix="([\w]+)"[^>]*>)([^<]*)(</' + TAG + r'>)'), repl_data_price_mix),
     (re.compile(r'(<' + TAG + r'[^>]*\bdata-price-num="([\w]+)"[^>]*>)([^<]*)(</' + TAG + r'>)'), repl_data_price_num),
+    (re.compile(r'(<' + TAG + r'[^>]*\bdata-price-weight="([\w., ]+)"[^>]*>)([^<]*)(</' + TAG + r'>)'), repl_data_price_weight),
 ]
 
 total_files = 0
@@ -76,6 +103,7 @@ for fp in glob.glob(os.path.join(REPO, "**/*.html"), recursive=True):
     new_text = text
     for pattern, repl in PATTERNS:
         new_text = pattern.sub(repl, new_text)
+    new_text = sync_meta(new_text)
     scanned += 1
     if new_text != text:
         open(fp, "w", encoding="utf-8").write(new_text)

@@ -10,14 +10,15 @@
 
   gtag('config', 'G-5LZJLDE30X');
 </script>
+<script src="/track.js" defer></script>
   <meta charset="UTF-8"/>
   <meta name="color-scheme" content="dark">
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>Sell Car Batteries in Odessa — Price per kg 2026 | Avto-Vikom</title>
-  <meta name="description" content="Where to sell a battery in Odessa? Avto-Vikom: white batteries — 26 UAH/kg, gel — 17, NiFe from 7 UAH/kg. Any condition. Call: +380 50 317 93 17."/>
+  <meta name="description" content="Where to sell a battery in Odessa? Avto-Vikom: white batteries — 23 UAH/kg, gel — 10, NiFe from 7 UAH/kg. Any condition. Call: +380 50 317 93 17."/>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sell Car Batteries in Odessa — Price per kg 2026 | Avto-Vikom">
-  <meta property="og:description" content="Where to sell a battery in Odessa? Avto-Vikom: white batteries — 26 UAH/kg, gel — 17, NiFe from 7 UAH/kg. Any condition. Call: +380 50 317 93 17.">
+  <meta property="og:description" content="Where to sell a battery in Odessa? Avto-Vikom: white batteries — 23 UAH/kg, gel — 10, NiFe from 7 UAH/kg. Any condition. Call: +380 50 317 93 17.">
   <meta property="og:url" content="https://metal-avikom.com.ua/en/akb.html">
   <meta property="og:image" content="https://metal-avikom.com.ua/img/akb.jpg">
   <meta property="og:image:width" content="1200">
@@ -25,7 +26,7 @@
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sell Car Batteries in Odessa — Price per kg 2026 | Avto-Vikom">
-  <meta name="twitter:description" content="Where to sell a battery in Odessa? Avto-Vikom: white batteries — 26 UAH/kg, gel — 17, NiFe from 7 UAH/kg. Any condition. Call: +380 50 317 93 17.">
+  <meta name="twitter:description" content="Where to sell a battery in Odessa? Avto-Vikom: white batteries — 23 UAH/kg, gel — 10, NiFe from 7 UAH/kg. Any condition. Call: +380 50 317 93 17.">
   <meta name="twitter:image" content="https://metal-avikom.com.ua/img/akb.jpg">
 
   <meta property="og:site_name" content="Avto-Vikom">
@@ -116,6 +117,14 @@ nav a:hover{color:var(--red);}
 .seo-table th{background:var(--dark);color:#fff;padding:10px 12px;text-align:left;font-family:'Oswald',sans-serif;}
 .seo-table td{padding:10px 12px;border-bottom:1px solid #eee;}
 .seo-table td:last-child{font-weight:700;color:var(--red);}
+.calc{background:#242424;border:1px solid #333;border-radius:8px;padding:20px;margin:16px 0;}
+.calc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.calc label{display:block;font-size:13px;font-weight:700;color:#ccc;}
+.calc select,.calc input{display:block;width:100%;margin-top:5px;padding:10px 12px;font:inherit;font-size:16px;font-weight:400;background:#333;border:1px solid #555;border-radius:6px;color:#eee;}
+.calc-res{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:18px;}
+.calc-sum{font-family:'Oswald',sans-serif;font-size:28px;font-weight:700;color:#f0ece6;}
+.calc-res button{background:var(--red);color:#fff;border:none;border-radius:4px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;}
+@media(max-width:600px){.calc-grid{grid-template-columns:1fr;}.calc-res button{width:100%;}}
 .cat-photo{width:100%;border-radius:8px;margin:20px 0;display:block;}
 .ibox{background:#fff8f0;border-left:4px solid var(--gold);border-radius:4px;padding:14px 18px;margin:16px 0;font-size:14px;color:#555;line-height:1.7;}
 .steps-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0;}
@@ -244,6 +253,7 @@ window.buildMetaDescription = function(P) {
 };
 </script>
 <script src="../prices.js" defer></script>
+<script src="../akb-calc.js" defer></script>
 <style>
     /* ── Тёмная тема каталога ── */
         header { background: #242424 !important; border-bottom-color: #c0392b !important; }
@@ -427,10 +437,33 @@ window.buildMetaDescription = function(P) {
       </table></div>
       <div class="ibox">💡 We also buy <strong>lead — <span data-price="svinec">67 UAH/kg</span></strong>. Current prices in <a href="https://t.me/avikom1998" target="_blank" style="color:var(--red);">Telegram @avikom1998</a></div>
 
-      <h2>How much can you earn selling a battery?</h2>
-      <p>A typical car battery weighs <strong>12–20 kg</strong>. At 26 UAH/kg that's <strong>312–520 UAH</strong> for one battery. Truck batteries weigh 30–60 kg = 780–1560 UAH. Industrial NiFe batteries weigh hundreds of kilograms — call us for a quote.</p>
+      <h2>How much is a scrap battery worth: price per battery</h2>
+    <p>Car battery with electrolyte, <span data-price="akb_wz">19 UAH/kg</span>. Weight varies by brand, we give the exact amount after weighing.</p>
+    <div class="seo-table-wrap"><table class="seo-table">
+      <tr><th>Capacity</th><th>Typical weight</th><th>You get</th></tr>
+      <tr><td>45 Ah</td><td>11–12 kg</td><td><span data-price-weight="akb_wz,11,12">210–230 UAH</span></td></tr>
+      <tr><td>60 Ah</td><td>14–16 kg</td><td><span data-price-weight="akb_wz,14,16">265–305 UAH</span></td></tr>
+      <tr><td>75 Ah</td><td>18–20 kg</td><td><span data-price-weight="akb_wz,18,20">340–380 UAH</span></td></tr>
+      <tr><td>100 Ah</td><td>23–26 kg</td><td><span data-price-weight="akb_wz,23,26">435–495 UAH</span></td></tr>
+      <tr><td>190 Ah</td><td>45–50 kg</td><td><span data-price-weight="akb_wz,45,50">855–950 UAH</span></td></tr>
+    </table></div>
+    <p>Truck batteries weigh 30–60 kg, that is <span data-price-weight="akb_wz,30,60">570–1140 UAH</span>. Industrial NiFe batteries weigh hundreds of kilograms, call us for a quote.</p>
 
-      <h2>We accept batteries in any condition</h2>
+    <h3>Calculate your battery</h3>
+    <div class="calc" id="akbCalc" data-unit="UAH" data-kg="kg" data-title="Batteries">
+      <div class="calc-grid">
+        <label>Type<select id="calc-type"><option value="akb_wz">White, with electrolyte</option><option value="akb_w">White, drained</option><option value="akb_gel">Gel / AGM</option><option value="akb_eb">Ebonite (black)</option><option value="akb_tnz_b">NiFe, large</option><option value="akb_tnz_m">NiFe, small</option><option value="akb_tnz_k">NiFe, 4-terminal</option></select></label>
+        <label>Capacity<select id="calc-cap"><option value="11.5">45 Ah</option><option value="15" selected>60 Ah</option><option value="19">75 Ah</option><option value="24.5">100 Ah</option><option value="47.5">190 Ah</option><option value="">I know the weight</option></select></label>
+        <label>Weight of one, kg<input id="calc-kg" type="number" inputmode="decimal" min="0" step="0.5" value="15"></label>
+        <label>Quantity<input id="calc-qty" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+      </div>
+      <div class="calc-res"><div class="calc-sum" id="calc-sum" aria-live="polite"></div><button type="button" id="calc-btn">Leave a request</button></div>
+    </div>
+
+    <h2>How much is a gel battery worth?</h2>
+    <p>We buy gel and AGM batteries at <span data-price="akb_gel">10 UAH/kg</span>: from UPS units, alarms, toy cars and solar systems. A 12 V 7 Ah UPS battery weighs 2–2.5 kg, that is <span data-price-weight="akb_gel,2,2.5">20–25 UAH</span>. A 100 Ah gel battery weighs 28–32 kg, that is <span data-price-weight="akb_gel,28,32">280–320 UAH</span>.</p>
+
+    <h2>We accept batteries in any condition</h2>
       <ul>
         <li>Intact, working batteries — accepted</li>
         <li>Cracked and broken — accepted, condition doesn't affect price</li>
@@ -449,7 +482,7 @@ window.buildMetaDescription = function(P) {
       <h2>How to sell</h2>
       <div class="steps-row"><div class="step-c"><div class="step-num">1</div><h4>Call us</h4><p>050 317 93 17</p></div><div class="step-c"><div class="step-num">2</div><h4>Bring scrap</h4><p>Oleha Andriytsya St. 9a</p></div><div class="step-c"><div class="step-num">3</div><h4>Weighing</h4><p>Certified scales</p></div><div class="step-c"><div class="step-num">4</div><h4>Payment</h4><p>Instant, cash or card</p></div></div>
       <h2>FAQ</h2>
-      <div class="faq-list"><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Where to sell a battery in Odessa?<span class="arr">▼</span></button><div class="faq-a">Avto-Vikom, Oleha Andriytsya St. 9a (Suvorovsky district). Mon–Fri 8:30–17:00. Tel: 050 317 93 17. White batteries — <span data-price-num="akb_w">23</span> UAH/kg.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How much do you pay for a battery in Odessa?<span class="arr">▼</span></button><div class="faq-a">White (polypropylene) batteries — <span data-price-num="akb_w">23</span> UAH/kg. A typical car battery 12–18 kg = 312–468 UAH. Gel — <span data-price-num="akb_gel">10</span> UAH/kg, ebonite — <span data-price-num="akb_eb">14</span> UAH/kg.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Where to recycle a battery in Odessa?<span class="arr">▼</span></button><div class="faq-a">Avto-Vikom accepts batteries for environmentally responsible recycling. We pass them to specialised lead recycling plants. You get paid in the process.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do I need to drain the electrolyte first?<span class="arr">▼</span></button><div class="faq-a">No! Bring it as is. Filled white batteries — <span data-price-num="akb_wz">19</span> UAH/kg, drained — <span data-price-num="akb_w">23</span> UAH/kg. The difference is small, and draining acid yourself is dangerous.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do you accept broken batteries?<span class="arr">▼</span></button><div class="faq-a">Yes, we accept them in any condition — intact, broken, cracked, missing a lid. Condition doesn't affect whether we accept it.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do you accept forklift (NiFe) batteries?<span class="arr">▼</span></button><div class="faq-a">Yes, we buy NiFe batteries at <span data-price-num="akb_tnz_k">7</span>–<span data-price-num="akb_tnz_b">15</span> UAH/kg depending on type. For heavy loads — we arrange pickup.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can I sell a battery without documents?<span class="arr">▼</span></button><div class="faq-a">Private individuals just need a passport. For businesses we issue a disposal certificate and all necessary documents.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Where to sell UPS batteries?<span class="arr">▼</span></button><div class="faq-a">We buy gel AGM batteries from uninterruptible power supplies at <span data-price-num="akb_gel">10</span> UAH/kg.</div></div></div>
+      <div class="faq-list"><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Where to sell a battery in Odessa?<span class="arr">▼</span></button><div class="faq-a">Avto-Vikom, Oleha Andriytsya St. 9a (Suvorovsky district). Mon–Fri 8:30–17:00. Tel: 050 317 93 17. White batteries — <span data-price-num="akb_w">23</span> UAH/kg.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How much do you pay for a battery in Odessa?<span class="arr">▼</span></button><div class="faq-a">White (polypropylene) batteries — <span data-price-num="akb_w">23</span> UAH/kg. A typical car battery 12–18 kg = <span data-price-weight="akb_wz,12,18">230–340 UAH</span>. Gel — <span data-price-num="akb_gel">10</span> UAH/kg, ebonite — <span data-price-num="akb_eb">14</span> UAH/kg.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Where to recycle a battery in Odessa?<span class="arr">▼</span></button><div class="faq-a">Avto-Vikom accepts batteries for environmentally responsible recycling. We pass them to specialised lead recycling plants. You get paid in the process.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do I need to drain the electrolyte first?<span class="arr">▼</span></button><div class="faq-a">No! Bring it as is. Filled white batteries — <span data-price-num="akb_wz">19</span> UAH/kg, drained — <span data-price-num="akb_w">23</span> UAH/kg. The difference is small, and draining acid yourself is dangerous.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do you accept broken batteries?<span class="arr">▼</span></button><div class="faq-a">Yes, we accept them in any condition — intact, broken, cracked, missing a lid. Condition doesn't affect whether we accept it.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do you accept forklift (NiFe) batteries?<span class="arr">▼</span></button><div class="faq-a">Yes, we buy NiFe batteries at <span data-price-num="akb_tnz_k">7</span>–<span data-price-num="akb_tnz_b">15</span> UAH/kg depending on type. For heavy loads — we arrange pickup.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can I sell a battery without documents?<span class="arr">▼</span></button><div class="faq-a">Private individuals just need a passport. For businesses we issue a disposal certificate and all necessary documents.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Where to sell UPS batteries?<span class="arr">▼</span></button><div class="faq-a">We buy gel AGM batteries from uninterruptible power supplies at <span data-price-num="akb_gel">10</span> UAH/kg.</div></div></div>
       <h2>Other metals</h2>
       <div class="other-metals">
         <a href="med.html">🟤 Copper</a>
