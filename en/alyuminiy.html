@@ -113,6 +113,14 @@ nav a:hover{color:var(--red);}
 .seo-body ul{list-style:none;padding:0;margin-bottom:16px;}
 .seo-body ul li{font-size:15px;color:#444;padding:8px 0;border-bottom:1px solid #f0f0f0;display:flex;gap:8px;align-items:flex-start;}
 .seo-body ul li::before{content:'→';color:var(--red);flex-shrink:0;margin-top:2px;}
+.calc{background:#242424;border:1px solid #333;border-radius:8px;padding:20px;margin:16px 0;}
+.calc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.calc label{display:block;font-size:13px;font-weight:700;color:#ccc;}
+.calc select,.calc input{display:block;width:100%;margin-top:5px;padding:10px 12px;font:inherit;font-size:16px;font-weight:400;background:#333;border:1px solid #555;border-radius:6px;color:#eee;}
+.calc-res{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:18px;}
+.calc-sum{font-family:'Oswald',sans-serif;font-size:28px;font-weight:700;color:#f0ece6;}
+.calc-res button{background:var(--red);color:#fff;border:none;border-radius:4px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;}
+@media(max-width:600px){.calc-grid{grid-template-columns:1fr;}.calc-res button{width:100%;}}
 .seo-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0;}.seo-table{width:100%;border-collapse:collapse;font-size:14px;min-width:320px;}
 .seo-table th{background:var(--dark);color:#fff;padding:10px 12px;text-align:left;font-family:'Oswald',sans-serif;}
 .seo-table td{padding:10px 12px;border-bottom:1px solid #eee;}
@@ -331,6 +339,7 @@ window.buildMetaDescription = function(P) {
     a.btn-primary { color: #fff !important; }
   </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://metal-avikom.com.ua/en/alyuminiy.html", "primaryImageOfPage": {"@type": "ImageObject", "url": "https://metal-avikom.com.ua/img/alu_mix.jpg", "width": 900, "height": 675}}</script>
+<script src="../calc.js" defer></script>
 </head>
 <body>
 <div class="modal-overlay" id="callbackModal">
@@ -408,9 +417,29 @@ window.buildMetaDescription = function(P) {
   <div class="cat-main">
     <div class="types-box">
       <h3>What we buy and prices</h3>
-      <ul><li><span>Primary aluminium</span><span class="price" data-price="aly_perv">118 UAH/kg</span></li><li><span>Aluminium profile</span><span class="price" data-price="aly_prof">106 UAH/kg</span></li><li><span>Aluminium mix</span><span class="price" data-price="aly_mix">65 UAH/kg</span></li><li><span>Motor aluminium</span><span class="price" data-price="aly_mix">65 UAH/kg</span></li><li><span>Aluminium cans</span><span class="price" data-price="aly_bank">58 UAH/kg</span></li><li><span>ZAMAK</span><span class="price" data-price="zam">80 UAH/kg</span></li><li><span>Aluminium radiator</span><span class="price" data-price="aly_rad">55 UAH/kg</span></li><li><span>Magnesium</span><span class="price" data-price="mag">40 UAH/kg</span></li></ul>
+      <ul><li><span>Primary aluminium</span><span class="price" data-price="aly_perv">118 UAH/kg</span></li><li><span>Aluminium profile</span><span class="price" data-price="aly_prof">106 UAH/kg</span></li><li><span>Aluminium mix</span><span class="price" data-price="aly_mix">65 UAH/kg</span></li><li><span>Motor aluminium</span><span class="price" data-price="aly_mot">65 UAH/kg</span></li><li><span>Aluminium cans</span><span class="price" data-price="aly_bank">58 UAH/kg</span></li><li><span>ZAMAK</span><span class="price" data-price="zam">80 UAH/kg</span></li><li><span>Aluminium radiator</span><span class="price" data-price="aly_rad">55 UAH/kg</span></li><li><span>Magnesium</span><span class="price" data-price="mag">40 UAH/kg</span></li></ul>
     </div>
     <div class="seo-body">
+
+    <h2>How much is 1 kg of scrap aluminium?</h2>
+    <p>We pay <span data-price-num="aly_perv">118</span> UAH per kilogram for primary aluminium, <span data-price-num="aly_prof">106</span> for profile, <span data-price-num="aly_mix">65</span> for mix and <span data-price-num="aly_bank">58</span> UAH for cans. Here is what your weight comes to:</p>
+    <div class="seo-table-wrap"><table class="seo-table">
+      <tr><th>Weight</th><th>Profile</th><th>Mix</th><th>Cans</th></tr>
+      <tr><td>1 kg</td><td><strong data-price-sum="aly_prof,1">106 UAH</strong></td><td><strong data-price-sum="aly_mix,1">65 UAH</strong></td><td><strong data-price-sum="aly_bank,1">58 UAH</strong></td></tr>
+      <tr><td>5 kg</td><td><strong data-price-sum="aly_prof,5">530 UAH</strong></td><td><strong data-price-sum="aly_mix,5">325 UAH</strong></td><td><strong data-price-sum="aly_bank,5">290 UAH</strong></td></tr>
+      <tr><td>10 kg</td><td><strong data-price-sum="aly_prof,10">1 060 UAH</strong></td><td><strong data-price-sum="aly_mix,10">650 UAH</strong></td><td><strong data-price-sum="aly_bank,10">580 UAH</strong></td></tr>
+      <tr><td>50 kg</td><td><strong data-price-sum="aly_prof,50">5 300 UAH</strong></td><td><strong data-price-sum="aly_mix,50">3 250 UAH</strong></td><td><strong data-price-sum="aly_bank,50">2 900 UAH</strong></td></tr>
+      <tr><td>100 kg</td><td><strong data-price-sum="aly_prof,100">10 600 UAH</strong></td><td><strong data-price-sum="aly_mix,100">6 500 UAH</strong></td><td><strong data-price-sum="aly_bank,100">5 800 UAH</strong></td></tr>
+    </table></div>
+    <h3 style="margin-top:22px;">Calculate your aluminium</h3>
+    <div class="calc" id="aluCalc" data-unit="UAH" data-kg="kg" data-title="Aluminium">
+      <div class="calc-grid">
+        <label>Type<select id="calc-type"><option value="aly_perv">Primary</option><option value="aly_prof" selected>Profile</option><option value="aly_mix">Mix (cookware, sheets, pipes)</option><option value="aly_mot">Motor</option><option value="aly_rad">Radiator</option><option value="aly_bank">Cans</option><option value="zam">ZAMAK</option><option value="mag">Magnesium</option></select></label>
+        <label>Weight, kg<input id="calc-kg" type="number" inputmode="decimal" min="0" step="0.5" value="10"></label>
+      </div>
+      <div class="calc-res"><div class="calc-sum" id="calc-sum" aria-live="polite"></div><button type="button" id="calc-btn">Send a request</button></div>
+    </div>
+    <p>The price of shavings and cable depends on contamination and insulation. We will tell you by phone at <a href="tel:+380503179317" style="color:var(--red);font-weight:700;">050 317 93 17</a> or on site.</p>
       <h2>Where to sell aluminium scrap in Odessa?</h2>
       <p>Want to <strong>sell aluminium scrap</strong>, <strong>sell old window frames</strong> or <strong>sell aluminium cans</strong>? <a href="/" style="color:var(--red);font-weight:700;text-decoration:underline;">Avto-Vikom buys</a> all types of aluminium in Odessa since 1998. Honest weighing, <a href="/en/#advantages" style="color:var(--red);font-weight:700;text-decoration:underline;">free spectral analysis</a>, payment on the spot — come by or call.</p>
       <p>We accept aluminium from private individuals and businesses across Odessa: <strong>Suvorovsky, Malinovsky, Kyivsky, Primorsky districts</strong>. Free pickup from 1 tonne. We also work with Chornomorsk, Yuzhne, Bilyaivka, Ovidiopol.</p>
@@ -437,7 +466,7 @@ window.buildMetaDescription = function(P) {
       <p>Replacing windows leaves a lot of aluminium profile behind — don't throw it out. We buy aluminium profile at <strong data-price-num="aly_prof">106</strong> UAH/kg. Bring the frames as they are — we remove the fittings and seals ourselves before weighing. Easy access for cars and trucks.</p>
 
       <h2>Where to sell aluminium cans in Odessa?</h2>
-      <p>We buy pressed beer and soft-drink cans at <strong data-price-num="aly_bank">58</strong> UAH/kg. Accepted from private individuals (even small amounts) as well as bars, cafés and production sites. A typical bag of cans is 5–8 kg = 370–592 UAH.</p>
+      <p>We buy pressed beer and soft-drink cans at <strong data-price-num="aly_bank">58</strong> UAH/kg. Accepted from private individuals (even small amounts) as well as bars, cafés and production sites. A typical bag of cans is 5–8 kg = <span data-price-weight="aly_bank,5,8">290–465 UAH</span>.</p>
 
       <h2>Engine blocks and motor aluminium</h2>
       <p>We buy engine blocks, cylinder heads, gearbox housings, pump housings and other aluminium car parts. Price — <strong data-price-num="aly_mot">65</strong> UAH/kg. No need to disassemble — bring it whole.</p>

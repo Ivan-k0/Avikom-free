@@ -129,6 +129,14 @@ nav a:hover{color:var(--red);}
 .seo-body ul{list-style:none;padding:0;margin-bottom:16px;}
 .seo-body ul li{font-size:15px;color:#444;padding:8px 0;border-bottom:1px solid #f0f0f0;display:flex;gap:8px;align-items:flex-start;}
 .seo-body ul li::before{content:'→';color:var(--red);flex-shrink:0;margin-top:2px;}
+.calc{background:#242424;border:1px solid #333;border-radius:8px;padding:20px;margin:16px 0;}
+.calc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.calc label{display:block;font-size:13px;font-weight:700;color:#ccc;}
+.calc select,.calc input{display:block;width:100%;margin-top:5px;padding:10px 12px;font:inherit;font-size:16px;font-weight:400;background:#333;border:1px solid #555;border-radius:6px;color:#eee;}
+.calc-res{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:18px;}
+.calc-sum{font-family:'Oswald',sans-serif;font-size:28px;font-weight:700;color:#f0ece6;}
+.calc-res button{background:var(--red);color:#fff;border:none;border-radius:4px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;}
+@media(max-width:600px){.calc-grid{grid-template-columns:1fr;}.calc-res button{width:100%;}}
 .seo-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0;}.seo-table{width:100%;border-collapse:collapse;font-size:14px;min-width:320px;}
 .seo-table th{background:var(--dark);color:#fff;padding:10px 12px;text-align:left;font-family:'Oswald',sans-serif;}
 .seo-table td{padding:10px 12px;border-bottom:1px solid #eee;}
@@ -363,6 +371,7 @@ window.buildMetaDescription = function(P) {
     a.btn-primary { color: #fff !important; }
   </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://metal-avikom.com.ua/alyuminiy.html", "primaryImageOfPage": {"@type": "ImageObject", "url": "https://metal-avikom.com.ua/img/alu_mix.jpg", "width": 900, "height": 675}}</script>
+<script src="calc.js" defer></script>
 </head>
 <body>
 <div class="modal-overlay" id="callbackModal">
@@ -440,9 +449,29 @@ window.buildMetaDescription = function(P) {
   <div class="cat-main">
     <div class="types-box">
       <h3>Что принимаем и цены</h3>
-      <ul><li><span>Алюминий первичный</span><span class="price" data-price="aly_perv">118 грн/кг</span></li><li><span>Алюминий профиль</span><span class="price" data-price="aly_prof">106 грн/кг</span></li><li><span>Алюминий микс</span><span class="price" data-price="aly_mix">65 грн/кг</span></li><li><span>Алюминий моторный</span><span class="price" data-price="aly_mix">65 грн/кг</span></li><li><span>Банка алюминиевая</span><span class="price" data-price="aly_bank">58 грн/кг</span></li><li><span>ЦАМ</span><span class="price" data-price="zam">80 грн/кг</span></li><li><span>Алюминий радиатор</span><span class="price" data-price="aly_rad">55 грн/кг</span></li><li><span>Магний</span><span class="price" data-price="mag">40 грн/кг</span></li></ul>
+      <ul><li><span>Алюминий первичный</span><span class="price" data-price="aly_perv">118 грн/кг</span></li><li><span>Алюминий профиль</span><span class="price" data-price="aly_prof">106 грн/кг</span></li><li><span>Алюминий микс</span><span class="price" data-price="aly_mix">65 грн/кг</span></li><li><span>Алюминий моторный</span><span class="price" data-price="aly_mot">65 грн/кг</span></li><li><span>Банка алюминиевая</span><span class="price" data-price="aly_bank">58 грн/кг</span></li><li><span>ЦАМ</span><span class="price" data-price="zam">80 грн/кг</span></li><li><span>Алюминий радиатор</span><span class="price" data-price="aly_rad">55 грн/кг</span></li><li><span>Магний</span><span class="price" data-price="mag">40 грн/кг</span></li></ul>
     </div>
     <div class="seo-body">
+
+    <h2>Сколько стоит 1 кг алюминия на лом?</h2>
+    <p>Первичный алюминий принимаем по <span data-price-num="aly_perv">118</span> грн за килограмм, профиль по <span data-price-num="aly_prof">106</span>, микс по <span data-price-num="aly_mix">65</span>, банку по <span data-price-num="aly_bank">58</span> грн. Вот сколько выйдет за ваш вес:</p>
+    <div class="seo-table-wrap"><table class="seo-table">
+      <tr><th>Вес</th><th>Профиль</th><th>Микс</th><th>Банка</th></tr>
+      <tr><td>1 кг</td><td><strong data-price-sum="aly_prof,1">106 грн</strong></td><td><strong data-price-sum="aly_mix,1">65 грн</strong></td><td><strong data-price-sum="aly_bank,1">58 грн</strong></td></tr>
+      <tr><td>5 кг</td><td><strong data-price-sum="aly_prof,5">530 грн</strong></td><td><strong data-price-sum="aly_mix,5">325 грн</strong></td><td><strong data-price-sum="aly_bank,5">290 грн</strong></td></tr>
+      <tr><td>10 кг</td><td><strong data-price-sum="aly_prof,10">1 060 грн</strong></td><td><strong data-price-sum="aly_mix,10">650 грн</strong></td><td><strong data-price-sum="aly_bank,10">580 грн</strong></td></tr>
+      <tr><td>50 кг</td><td><strong data-price-sum="aly_prof,50">5 300 грн</strong></td><td><strong data-price-sum="aly_mix,50">3 250 грн</strong></td><td><strong data-price-sum="aly_bank,50">2 900 грн</strong></td></tr>
+      <tr><td>100 кг</td><td><strong data-price-sum="aly_prof,100">10 600 грн</strong></td><td><strong data-price-sum="aly_mix,100">6 500 грн</strong></td><td><strong data-price-sum="aly_bank,100">5 800 грн</strong></td></tr>
+    </table></div>
+    <h3 style="margin-top:22px;">Посчитайте свой алюминий</h3>
+    <div class="calc" id="aluCalc" data-unit="грн" data-kg="кг" data-title="Алюминий">
+      <div class="calc-grid">
+        <label>Вид<select id="calc-type"><option value="aly_perv">Первичный</option><option value="aly_prof" selected>Профиль</option><option value="aly_mix">Микс (посуда, листы, трубы)</option><option value="aly_mot">Моторный</option><option value="aly_rad">Радиатор</option><option value="aly_bank">Банка</option><option value="zam">ЦАМ</option><option value="mag">Магний</option></select></label>
+        <label>Вес, кг<input id="calc-kg" type="number" inputmode="decimal" min="0" step="0.5" value="10"></label>
+      </div>
+      <div class="calc-res"><div class="calc-sum" id="calc-sum" aria-live="polite"></div><button type="button" id="calc-btn">Оставить заявку</button></div>
+    </div>
+    <p>Цена стружки и кабеля зависит от засора и изоляции. Назовём её по телефону <a href="tel:+380503179317" style="color:var(--red);font-weight:700;">050 317 93 17</a> или на месте.</p>
 
     <h2>Куда сдать или продать алюминий в Одессе?</h2>
     <p>Хотите <strong>сдать алюминий</strong>, <strong>продать алюминиевый лом</strong>, <strong>отвезти старые оконные рамы</strong> или <strong>сдать алюминиевые банки</strong>? <a href="/" style="color:var(--red);font-weight:700;text-decoration:underline;">Авто-Виком принимает все</a> виды алюминия в Одессе с 1998 года. Честное взвешивание, <a href="/#advantages" style="color:var(--red);font-weight:700;text-decoration:underline;">бесплатный спектральный анализ</a>, оплата сразу — приезжайте или звоните.</p>
@@ -470,7 +499,7 @@ window.buildMetaDescription = function(P) {
     <p>После замены окон остаётся много алюминиевого профиля — не выбрасывайте его. Принимаем алюминиевый профиль по <strong data-price-num="aly_prof">106</strong> грн/кг. Привезите рамы целиком — сами снимем фурнитуру и резинки перед взвешиванием. Удобный въезд для легковых и грузовых машин.</p>
 
     <h2>Куда продать алюминиевые банки в Одессе?</h2>
-    <p>Принимаем прессованные алюминиевые банки из-под пива и газировки по <strong data-price-num="aly_bank">58</strong> грн/кг. Принимаем как от частных лиц (даже небольшие количества), так и от баров, кафе, производств. Обычный мешок банок — это 5-8 кг = 360-576 грн.</p>
+    <p>Принимаем прессованные алюминиевые банки из-под пива и газировки по <strong data-price-num="aly_bank">58</strong> грн/кг. Принимаем как от частных лиц (даже небольшие количества), так и от баров, кафе, производств. Обычный мешок банок — это 5-8 кг = <span data-price-weight="aly_bank,5,8">290–465 грн</span>.</p>
 
     <h2>Блоки двигателей и моторный алюминий</h2>
     <p>Принимаем блоки двигателей, головки цилиндров, картеры коробок передач, корпуса насосов и другие алюминиевые детали автомобилей. Цена — <strong data-price-num="aly_mot">65</strong> грн/кг. Не нужно разбирать — привозите целиком.</p>
@@ -495,7 +524,7 @@ window.buildMetaDescription = function(P) {
     <div class="sf"><input type="tel" id="sf-p" placeholder="Телефон *"/></div>
     <div class="sf"><input type="text" id="sf-w" placeholder="Примерный объём (кг)"/></div>
     <div class="sf"><textarea id="sf-c" rows="2" placeholder="Комментарий..."></textarea></div>
-    <button class="sf-btn" id="sf-btn" onclick="sendCatForm('Сдать, продать алюминий в Одессе — цена за кг 2025')">📞 Перезвоните мне</button>
+    <button class="sf-btn" id="sf-btn" onclick="sendCatForm('Сдать, продать алюминий в Одессе — цена за кг 2026')">📞 Перезвоните мне</button>
   </div>
   <div id="sf-ok" class="sf-ok"><div class="ck">✅</div><h4>Заявка принята!</h4><p>Перезвоним в ближайшее время</p></div>
 </div>
