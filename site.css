@@ -48,3 +48,7 @@ a[style*="color:var(--red)"]{color:#ec5f50 !important;}
 
 .form-error{margin-top:12px;font-size:14px;line-height:1.5;color:#ff9d92 !important;}
 .form-error a{color:#fff;font-weight:700;white-space:nowrap;}
+
+/* Телефон не рвётся на две строки, цифра цены того же цвета, что и единицы */
+.seo-body a[href^="tel:"],.ibox a[href^="tel:"]{white-space:nowrap;}
+.types-box ul li .price span{color:inherit !important;}

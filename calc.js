@@ -1,4 +1,4 @@
-/* Калькулятор на страницах аккумуляторов и меди. Цены берёт из прайса на этой же странице. */
+/* Калькулятор на страницах металлов. Цены берёт из прайса на этой же странице. */
 document.addEventListener('DOMContentLoaded', function () {
   var box = document.querySelector('.calc[data-title]');
   if (!box) return;
@@ -24,7 +24,12 @@ document.addEventListener('DOMContentLoaded', function () {
     if (cap.value) kg.value = Math.round(cap.value * (type.value === 'akb_w' ? 0.75 : 1) * 2) / 2;
   }
   if (cap) cap.addEventListener('change', function () { fill(); if (!cap.value) kg.focus(); show(); });
-  type.addEventListener('change', function () { if (cap) fill(); show(); });
+  type.addEventListener('change', function () {
+    var own = type.options[type.selectedIndex].dataset.kg; // примерный вес предмета на странице чёрного лома
+    if (own) kg.value = own;
+    if (cap) fill();
+    show();
+  });
   kg.addEventListener('input', function () { if (cap) cap.value = ''; show(); });
   if (qty) qty.addEventListener('input', show);
   $('calc-btn').addEventListener('click', function () {

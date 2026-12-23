@@ -14,10 +14,10 @@
   <meta charset="UTF-8"/>
   <meta name="color-scheme" content="dark">
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Здати, продати чорний метал в Одесі — ціна 2026 | Авто-Віком</title>
+  <title>Здати чорний металобрухт в Одесі — ціна 2026, вивіз | Авто-Віком</title>
   <meta name="description" content="Куди здати чорний метал в Одесі? Авто-Віком: від 2 грн/кг. Арматура, труби, побутова техніка, чавун. Вивіз від 1 т безкоштовно. Тел.: 050 317 93 17."/>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Здати, продати чорний метал в Одесі — ціна 2026 | Авто-Віком">
+  <meta property="og:title" content="Здати чорний металобрухт в Одесі — ціна 2026, вивіз | Авто-Віком">
   <meta property="og:description" content="Куди здати чорний метал в Одесі? Авто-Віком: від 2 грн/кг. Арматура, труби, побутова техніка, чавун. Вивіз від 1 т безкоштовно. Тел.: 050 317 93 17.">
   <meta property="og:url" content="https://metal-avikom.com.ua/ua/cherniy-lom.html">
   <meta name="robots" content="max-image-preview:large">
@@ -26,7 +26,7 @@
   <meta property="og:image:height" content="1200">
   <meta property="og:locale" content="uk_UA">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Здати, продати чорний метал в Одесі — ціна 2026 | Авто-Віком">
+  <meta name="twitter:title" content="Здати чорний металобрухт в Одесі — ціна 2026, вивіз | Авто-Віком">
   <meta name="twitter:description" content="Куди здати чорний метал в Одесі? Авто-Віком: від 2 грн/кг. Арматура, труби, побутова техніка, чавун. Вивіз від 1 т безкоштовно. Тел.: 050 317 93 17.">
   <meta name="twitter:image" content="https://metal-avikom.com.ua/img/cherniy-lom-avto.jpg">
 
@@ -128,6 +128,14 @@ nav a:hover{color:var(--red);}
 .seo-body ul{list-style:none;padding:0;margin-bottom:16px;}
 .seo-body ul li{font-size:15px;color:#444;padding:8px 0;border-bottom:1px solid #f0f0f0;display:flex;gap:8px;align-items:flex-start;}
 .seo-body ul li::before{content:'→';color:var(--red);flex-shrink:0;margin-top:2px;}
+.calc{background:#242424;border:1px solid #333;border-radius:8px;padding:20px;margin:16px 0;}
+.calc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.calc label{display:block;font-size:13px;font-weight:700;color:#ccc;}
+.calc select,.calc input{display:block;width:100%;margin-top:5px;padding:10px 12px;font:inherit;font-size:16px;font-weight:400;background:#333;border:1px solid #555;border-radius:6px;color:#eee;}
+.calc-res{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:18px;}
+.calc-sum{font-family:'Oswald',sans-serif;font-size:28px;font-weight:700;color:#f0ece6;}
+.calc-res button{background:var(--red);color:#fff;border:none;border-radius:4px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;}
+@media(max-width:600px){.calc-grid{grid-template-columns:1fr;}.calc-res button{width:100%;}}
 .seo-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0;}.seo-table{width:100%;border-collapse:collapse;font-size:14px;min-width:320px;}
 .seo-table th{background:var(--dark);color:#fff;padding:10px 12px;text-align:left;font-family:'Oswald',sans-serif;}
 .seo-table td{padding:10px 12px;border-bottom:1px solid #eee;}
@@ -362,6 +370,7 @@ window.buildMetaDescription = function(P) {
     a.btn-primary { color: #fff !important; }
   </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://metal-avikom.com.ua/ua/cherniy-lom.html", "primaryImageOfPage": {"@type": "ImageObject", "url": "https://metal-avikom.com.ua/img/cherniy-lom-avto.jpg", "width": 1600, "height": 1200}}</script>
+<script src="../calc.js" defer></script>
 <link rel="stylesheet" href="/site.css">
 <script src="/forms.js"></script>
 </head>
@@ -441,16 +450,35 @@ window.buildMetaDescription = function(P) {
   <div class="cat-main">
     <div class="types-box">
       <h3>Що приймаємо і ціни</h3>
-      <ul><li><span>Чорний лом (сталь, чавун)</span><span class="price" data-price="chern_lom">2 грн/кг</span></li><li><span>Арматура будівельна</span><span class="price">суттєво дорожче</span></li><li><span>Труби сталеві</span><span class="price">суттєво дорожче</span></li><li><span>Металопрофіль (куточок, швелер)</span><span class="price">суттєво дорожче</span></li><li><span>Побутова техніка</span><span class="price"><span data-price-num="chern_lom">2</span> грн/кг + засір</span></li><li><span>Кузов автомобіля</span><span class="price">за домовленістю</span></li></ul>
+      <ul><li><span>Чорний лом (сталь, чавун)</span><span class="price" data-price="chern_lom">2 грн/кг</span></li><li><span>Арматура будівельна</span><span class="price">суттєво дорожче</span></li><li><span>Труби сталеві</span><span class="price">суттєво дорожче</span></li><li><span>Металопрофіль (куточок, швелер)</span><span class="price">суттєво дорожче</span></li><li><span>Побутова техніка</span><span class="price"><span data-price-num="chern_lom">2</span> грн/кг, мінус засмічення</span></li><li><span>Кузов автомобіля</span><span class="price">за домовленістю</span></li></ul>
     </div>
     <div class="seo-body">
+    <h2>Скільки коштує тонна чорного металу?</h2>
+    <p>Звичайний чорний брухт (сталь, чавун) приймаємо від <span data-price-num="chern_lom">2</span> грн за кілограм. Ціна залежить від обсягу. Ось скільки вийде за вашу вагу:</p>
+    <div class="seo-table-wrap"><table class="seo-table">
+      <tr><th>Вага</th><th>Сума</th><th>Як здати</th></tr>
+      <tr><td>50 кг</td><td>від <strong data-price-sum="chern_lom,50">100 грн</strong></td><td>Привозьте на склад</td></tr>
+      <tr><td>100 кг</td><td>від <strong data-price-sum="chern_lom,100">200 грн</strong></td><td>Привозьте на склад</td></tr>
+      <tr><td>500 кг</td><td>від <strong data-price-sum="chern_lom,500">1 000 грн</strong></td><td>Привозьте на склад</td></tr>
+      <tr><td>1 тонна</td><td>від <strong data-price-sum="chern_lom,1000">2 000 грн</strong></td><td>Заберемо безкоштовно</td></tr>
+      <tr><td>5 тонн</td><td>від <strong data-price-sum="chern_lom,5000">10 000 грн</strong></td><td>Заберемо безкоштовно</td></tr>
+    </table></div>
+    <h3 style="margin-top:22px;">Порахуйте свій брухт</h3>
+    <div class="calc" id="blackCalc" data-unit="грн" data-kg="кг" data-title="Чорний лом">
+      <div class="calc-grid">
+        <label style="grid-column:1/-1;">Що здаєте<select id="calc-type"><option value="chern_lom" data-kg="100">Металобрухт на вагу</option><option value="chern_lom" data-kg="48">Чавунна батарея, 8 секцій</option><option value="chern_lom" data-kg="100">Чавунна ванна</option><option value="chern_lom" data-kg="65">Пральна машина</option><option value="chern_lom" data-kg="60">Холодильник</option><option value="chern_lom" data-kg="45">Газова плита</option></select></label>
+        <label>Вага, кг<input id="calc-kg" type="number" inputmode="decimal" min="0" step="0.5" value="100"></label>
+        <label>Кількість<input id="calc-qty" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+      </div>
+      <div class="calc-res"><div class="calc-sum" id="calc-sum" aria-live="polite"></div><button type="button" id="calc-btn">Залишити заявку</button></div>
+    </div>
+    <p>Вага предметів приблизна, можете вписати свою. У побутовій техніці є пластик і гума, їхню вагу віднімемо. Арматура, труби та металопрофіль коштують дорожче: ціну запитайте за телефоном <a href="tel:+380503179317" style="color:var(--red);font-weight:700;">050 317 93 17</a>.</p>
+
 
     <h2>Куди здати або продати чорний метал в Одесі?</h2>
     <p>Хочете <strong>здати чорний метал</strong>, <strong>продати металобрухт</strong>, <strong>відвезти старе залізо</strong> або <strong>куди подіти непотрібний метал</strong>? Компанія «Авто-Віком» <a href="/ua/#prices" style="color:var(--red);font-weight:700;text-decoration:underline;">приймає чорний брухт в Одесі</a> з 1998 року. Чесне зважування, оплата одразу, <a href="/ua/#map" style="color:var(--red);font-weight:700;text-decoration:underline;">безкоштовний вивіз</a> від 1 тонни.</p>
     <p>Приймаємо від приватних осіб та підприємств у всіх районах Одеси: <strong>Суворовський, Малиновський, Київський, Приморський</strong>. Працюємо також з Чорноморськом, Південним, Біляївкою, Овідіополем.</p>
 
-    <img class="cat-photo" src="../img/cherniy-lom-avto.webp" alt="Здати авто на металобрухт в Одесі — прийом чорного металу" onclick="openLightbox(this)" style="cursor:zoom-in">
-    <img class="cat-photo" src="../img/crane.webp" alt="Завантаження чорного металобрухту краном — вивіз по Одесі" onclick="openLightbox(this)" style="cursor:zoom-in">
     <h2>Види чорного брухту — що приймаємо</h2>
     <div class="seo-table-wrap"><table class="seo-table">
       <tr><th>Вид брухту</th><th>Опис</th><th>Ціна</th></tr>
@@ -459,16 +487,38 @@ window.buildMetaDescription = function(P) {
       <tr><td>Арматура</td><td>Будівельна арматура після знесення будівель</td><td>суттєво дорожче</td></tr>
       <tr><td>Труби сталеві</td><td>Водопровідні, газові, профільні труби</td><td>суттєво дорожче</td></tr>
       <tr><td>Металопрофіль</td><td>Куточок, швелер, двотавр, профнастил</td><td>суттєво дорожче</td></tr>
-      <tr><td>Побутова техніка</td><td>Холодильники, пральні машини, плити, бойлери</td><td><span data-price-num="chern_lom">2</span> грн/кг + засір</td></tr>
+      <tr><td>Побутова техніка</td><td>Холодильники, пральні машини, плити, бойлери</td><td><span data-price-num="chern_lom">2</span> грн/кг, мінус засмічення</td></tr>
       <tr><td>Кузов авто</td><td>Кузов легкового або вантажного авто</td><td>за домовленістю</td></tr>
     </table></div>
     <div class="ibox">💡 <strong>Арматура, труби та металопрофіль</strong> приймаються за ціною суттєво вище звичайного брухту. Уточнюйте ціну по телефону <a href="tel:+380503179317" style="color:var(--red);">050 317 93 17</a></div>
+
+    <h2>Вивіз металобрухту в Одесі</h2>
+    <p>Від 1 тонни вивозимо металобрухт <strong>безкоштовно</strong> по Одесі та області: з приватних будинків, дач, складів і підприємств. Якщо брухту менше, привозьте його на склад, вул. Олега Андрійця 9а.</p>
+    <img class="cat-photo" src="../img/truck-loading.webp" alt="Вивіз металобрухту в Одесі: завантаження фури на складі Авто-Віком" onclick="openLightbox(this)" style="cursor:zoom-in">
+    <p>Щоб ми швидше назвали ціну і день вивозу, скажіть за телефоном <a href="tel:+380503179317" style="color:var(--red);font-weight:700;">050 317 93 17</a>:</p>
+    <ul>
+      <li><strong>Що за метал:</strong> конструкції, труби, чавун, техніка.</li>
+      <li><strong>Скільки його:</strong> приблизна вага або розміри. Можна надіслати фото в <a href="https://t.me/Spiritus_est" target="_blank" style="color:var(--red);font-weight:700;">Telegram</a>.</li>
+      <li><strong>Де він лежить</strong> і чи може під'їхати вантажівка.</li>
+      <li><strong>Чи потрібен демонтаж.</strong> Розбираємо металеві конструкції, огорожі, ворота, гаражі.</li>
+    </ul>
+
+    <h2>Здати машину на металобрухт в Одесі</h2>
+    <p>Приймаємо кузови легкових і вантажних автомобілів. Ціна договірна: вона залежить від ваги і від того, що залишилося в машині. Зателефонуйте <a href="tel:+380503179317" style="color:var(--red);font-weight:700;">050 317 93 17</a>, назвіть модель і стан, і ми скажемо ціну та які потрібні документи.</p>
+    <img class="cat-photo" src="../img/cherniy-lom-avto.webp" alt="Здати авто на металобрухт в Одесі — прийом чорного металу" onclick="openLightbox(this)" style="cursor:zoom-in">
+    <p>Деякі деталі вигідніше здати окремо, вони дорожчі за чорний брухт:</p>
+    <ul>
+      <li><a href="akb.html" style="color:var(--red);font-weight:700;">Акумулятор</a>: до <span data-price-num="akb_w">23</span> грн/кг.</li>
+      <li><a href="alyuminiy.html" style="color:var(--red);font-weight:700;">Алюмінієвий двигун і коробка</a>: <span data-price-num="aly_mot">65</span> грн/кг.</li>
+      <li><a href="alyuminiy.html" style="color:var(--red);font-weight:700;">Алюмінієвий радіатор</a>: <span data-price-num="aly_rad">55</span> грн/кг.</li>
+      <li><a href="latun.html" style="color:var(--red);font-weight:700;">Мідно-латунний радіатор</a>: <span data-price-num="latun">306</span> грн/кг.</li>
+    </ul>
 
     <h2>Прийом чавуну в Одесі</h2>
     <p>Приймаємо всі види чавунного брухту: <strong>старі батареї опалення</strong> (чавунні секції), чавунні люки, плити, сковорідки, деталі двигунів. Ціна — від <span data-price-num="chern_lom">2</span> грн/кг. Звичайна секція батареї важить 4-8 кг, ціла батарея з 8 секцій — 32-64 кг = <span data-price-weight="chern_lom,32,64">64–128 грн</span>.</p>
 
     <h2>Прийом побутової техніки в Одесі</h2>
-    <p>Приймаємо <strong>холодильники, пральні машини, газові та електричні плити, водонагрівачі, бойлери, кондиціонери, мікрохвильовки</strong> та іншу побутову техніку. Ціна — від <span data-price-num="chern_lom">2</span> грн/кг з урахуванням засіру. Техніка не має бути справною — приймаємо зламану, іржаву, будь-якого віку.</p>
+    <p>Приймаємо <strong>холодильники, пральні машини, газові та електричні плити, водонагрівачі, бойлери, кондиціонери, мікрохвильовки</strong> та іншу побутову техніку. Ціна — від <span data-price-num="chern_lom">2</span> грн/кг з урахуванням засмічення. Техніка не має бути справною — приймаємо зламану, іржаву, будь-якого віку.</p>
 
     <h2>Куди подіти старі батареї опалення в Одесі?</h2>
     <p>Після заміни опалення залишаються чавунні або сталеві батареї. Не викидайте! Приймаємо чавунні секції від <span data-price-num="chern_lom">2</span> грн/кг. Привозьте на склад або телефонуйте — виїдемо при обсязі від 1 тонни.</p>
@@ -476,20 +526,14 @@ window.buildMetaDescription = function(P) {
     <h2>Арматура і труби — чому дорожче?</h2>
     <p>Будівельна арматура, сталеві труби та металопрофіль приймаються за значно вищою ціною, ніж звичайний металобрухт. Точну ціну називаємо після огляду — телефонуйте 050 317 93 17.</p>
 
-    <h2>Скупка металобрухту в Одесі — демонтаж і вивіз</h2>
-    <ul>
-      <li>Демонтаж металевих конструкцій, огорож, воріт, гаражів</li>
-      <li>Вивіз металобрухту з приватних будинків, дач, підприємств</li>
-      <li>Погрузка та транспортування будь-якого обсягу</li>
-      <li>Безкоштовний вивіз при обсязі від 1 тонни по Одесі та області</li>
-    </ul>
+    
 
       <h2>Як здати</h2>
       <div class="steps-row"><div class="step-c"><div class="step-num">1</div><h4>Зателефонуйте</h4><p>050 317 93 17</p></div><div class="step-c"><div class="step-num">2</div><h4>Привезіть</h4><p>вул. Олега Андрійця 9а</p></div><div class="step-c"><div class="step-num">3</div><h4>Зважування</h4><p>Повірені ваги</p></div><div class="step-c"><div class="step-num">4</div><h4>Оплата</h4><p>Одразу на картку</p></div></div>
       <h2>FAQ</h2>
-      <div class="faq-list"><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Куди здати чорний метал в Одесі?<span class="arr">▼</span></button><div class="faq-a">Авто-Віком, вул. Олега Андрійця 9а (Суворовський район). Пн–Пт 8:30–17:00. Тел.: 050 317 93 17. Оплата одразу.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Скільки коштує чорний лом в Одесі?<span class="arr">▼</span></button><div class="faq-a">Від <span data-price-num="chern_lom">2</span> грн/кг. Арматура, труби, металопрофіль — суттєво дорожче. Уточнюйте по телефону 050 317 93 17.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Куди здати старі чавунні батареї в Одесі?<span class="arr">▼</span></button><div class="faq-a">Приймаємо чавунні батареї від <span data-price-num="chern_lom">2</span> грн/кг. Звичайна секція 4-8 кг = <span data-price-weight="chern_lom,4,8">8–16 грн</span>, ціла батарея з 8 секцій — <span data-price-weight="chern_lom,32,64">64–128 грн</span>.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Чи приймаєте холодильники та пральні машини?<span class="arr">▼</span></button><div class="faq-a">Так, приймаємо всю побутову техніку: холодильники, пральні машини, плити, водонагрівачі. Ціна від <span data-price-num="chern_lom">2</span> грн/кг з урахуванням засіру.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Куди відвезти непотрібне залізо після ремонту?<span class="arr">▼</span></button><div class="faq-a">Привозьте на склад — вул. Олега Андрійця 9а. Приймаємо будь-який чорний метал: обрізки труб, куточок, швелер, листи, арматуру.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Чому арматура дорожче звичайного брухту?<span class="arr">▼</span></button><div class="faq-a">Будівельна арматура, труби та металопрофіль придатні для повторного використання, тому коштують суттєво дорожче. Уточнюйте ціну по телефону.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Чи є безкоштовний вивіз металобрухту?<span class="arr">▼</span></button><div class="faq-a">Так! При обсязі від 1 тонни виїжджаємо безкоштовно по Одесі та області. Проводимо демонтаж, погрузку та вивіз.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Чи приймаєте метал від підприємств і заводів?<span class="arr">▼</span></button><div class="faq-a">Так, працюємо з юрособами. Видаємо всі документи. Працюємо офіційно з ПДВ.</div></div></div>
+      <div class="faq-list"><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Скільки коштує здати машину на металобрухт?<span class="arr">▼</span></button><div class="faq-a">Ціна договірна: вона залежить від ваги та комплектності. Зателефонуйте 050 317 93 17, назвіть модель і стан машини.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Куди здати чорний метал в Одесі?<span class="arr">▼</span></button><div class="faq-a">Авто-Віком, вул. Олега Андрійця 9а (Суворовський район). Пн–Пт 8:30–17:00. Тел.: 050 317 93 17. Оплата одразу.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Скільки коштує чорний лом в Одесі?<span class="arr">▼</span></button><div class="faq-a">Від <span data-price-num="chern_lom">2</span> грн/кг. Арматура, труби, металопрофіль — суттєво дорожче. Уточнюйте по телефону 050 317 93 17.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Куди здати старі чавунні батареї в Одесі?<span class="arr">▼</span></button><div class="faq-a">Приймаємо чавунні батареї від <span data-price-num="chern_lom">2</span> грн/кг. Звичайна секція 4-8 кг = <span data-price-weight="chern_lom,4,8">8–16 грн</span>, ціла батарея з 8 секцій — <span data-price-weight="chern_lom,32,64">64–128 грн</span>.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Чи приймаєте холодильники та пральні машини?<span class="arr">▼</span></button><div class="faq-a">Так, приймаємо всю побутову техніку: холодильники, пральні машини, плити, водонагрівачі. Ціна від <span data-price-num="chern_lom">2</span> грн/кг з урахуванням засмічення.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Куди відвезти непотрібне залізо після ремонту?<span class="arr">▼</span></button><div class="faq-a">Привозьте на склад — вул. Олега Андрійця 9а. Приймаємо будь-який чорний метал: обрізки труб, куточок, швелер, листи, арматуру.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Чому арматура дорожче звичайного брухту?<span class="arr">▼</span></button><div class="faq-a">Будівельна арматура, труби та металопрофіль придатні для повторного використання, тому коштують суттєво дорожче. Уточнюйте ціну по телефону.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Чи є безкоштовний вивіз металобрухту?<span class="arr">▼</span></button><div class="faq-a">Так! При обсязі від 1 тонни виїжджаємо безкоштовно по Одесі та області. Проводимо демонтаж, погрузку та вивіз.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Чи приймаєте метал від підприємств і заводів?<span class="arr">▼</span></button><div class="faq-a">Так, працюємо з юрособами. Видаємо всі документи. Працюємо офіційно з ПДВ.</div></div></div>
       <h2>Інші метали</h2>
-      <div class="other-metals"><a href="../med.html">🟤 Мідь</a><a href="../alyuminiy.html">🔩 Алюміній</a><a href="../latun.html">🔶 Латунь</a><a href="../nerzhavejka.html">⚙️ Нержавійка</a><a href="../akb.html">🔋 АКБ</a></div>
+      <div class="other-metals"><a href="/ua/med.html">🟤 Мідь</a><a href="/ua/alyuminiy.html">🔩 Алюміній</a><a href="/ua/latun.html">🔶 Латунь</a><a href="/ua/nerzhavejka.html">⚙️ Нержавійка</a><a href="/ua/akb.html">🔋 АКБ</a></div>
     </div>
   </div>
   <div class="cat-sidebar">
@@ -510,7 +554,7 @@ window.buildMetaDescription = function(P) {
 <footer>
   <div class="footer-inner">
     <div class="footer-col"><div style="font-family:'Oswald',sans-serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:10px;">АВТО-ВИКОМ</div><p>Прийом металобрухту в Одесі з 1998 року.</p></div>
-    <div class="footer-col"><h4>Каталог</h4><a href="../med.html">🟤 Мідь</a><a href="../alyuminiy.html">🔩 Алюміній</a><a href="../latun.html">🔶 Латунь</a><a href="../nerzhavejka.html">⚙️ Нержавійка</a><a href="../akb.html">🔋 АКБ</a><a href="../cherniy-lom.html">⚫ Чорний метал</a></div>
+    <div class="footer-col"><h4>Каталог</h4><a href="/ua/med.html">🟤 Мідь</a><a href="/ua/alyuminiy.html">🔩 Алюміній</a><a href="/ua/latun.html">🔶 Латунь</a><a href="/ua/nerzhavejka.html">⚙️ Нержавійка</a><a href="/ua/akb.html">🔋 АКБ</a><a href="/ua/cherniy-lom.html">⚫ Чорний метал</a></div>
     <div class="footer-col"><h4>Контакти</h4>
       <p>📍 Одеса, ул. Олега Андрійця 9а</p>
       <a href="tel:+380503179317">📞 050 317 93 17 — Іван</a>

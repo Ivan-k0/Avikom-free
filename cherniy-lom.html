@@ -14,10 +14,10 @@
   <meta charset="UTF-8"/>
   <meta name="color-scheme" content="dark">
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Сдать, продать чёрный металлолом в Одессе — цена 2026 | Авто-Виком</title>
+  <title>Сдать чёрный металлолом в Одессе — цена 2026, вывоз | Авто-Виком</title>
   <meta name="description" content="Куда сдать чёрный металлолом в Одессе? Авто-Виком: от 2 грн/кг. Арматура, трубы, бытовая техника, чугун. Вывоз от 1 т бесплатно. Звоните: 050 317 93 17."/>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Сдать, продать чёрный металлолом в Одессе — цена 2026 | Авто-Виком">
+  <meta property="og:title" content="Сдать чёрный металлолом в Одессе — цена 2026, вывоз | Авто-Виком">
   <meta property="og:description" content="Куда сдать чёрный металлолом в Одессе? Авто-Виком: от 2 грн/кг. Арматура, трубы, бытовая техника, чугун. Вывоз от 1 т бесплатно. Звоните: 050 317 93 17.">
   <meta property="og:url" content="https://metal-avikom.com.ua/cherniy-lom.html">
   <meta name="robots" content="max-image-preview:large">
@@ -26,7 +26,7 @@
   <meta property="og:image:height" content="1200">
   <meta property="og:locale" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Сдать, продать чёрный металлолом в Одессе — цена 2026 | Авто-Виком">
+  <meta name="twitter:title" content="Сдать чёрный металлолом в Одессе — цена 2026, вывоз | Авто-Виком">
   <meta name="twitter:description" content="Куда сдать чёрный металлолом в Одессе? Авто-Виком: от 2 грн/кг. Арматура, трубы, бытовая техника, чугун. Вывоз от 1 т бесплатно. Звоните: 050 317 93 17.">
   <meta name="twitter:image" content="https://metal-avikom.com.ua/img/cherniy-lom-avto.jpg">
 
@@ -128,6 +128,14 @@ nav a:hover{color:var(--red);}
 .seo-body ul{list-style:none;padding:0;margin-bottom:16px;}
 .seo-body ul li{font-size:15px;color:#444;padding:8px 0;border-bottom:1px solid #f0f0f0;display:flex;gap:8px;align-items:flex-start;}
 .seo-body ul li::before{content:'→';color:var(--red);flex-shrink:0;margin-top:2px;}
+.calc{background:#242424;border:1px solid #333;border-radius:8px;padding:20px;margin:16px 0;}
+.calc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.calc label{display:block;font-size:13px;font-weight:700;color:#ccc;}
+.calc select,.calc input{display:block;width:100%;margin-top:5px;padding:10px 12px;font:inherit;font-size:16px;font-weight:400;background:#333;border:1px solid #555;border-radius:6px;color:#eee;}
+.calc-res{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:18px;}
+.calc-sum{font-family:'Oswald',sans-serif;font-size:28px;font-weight:700;color:#f0ece6;}
+.calc-res button{background:var(--red);color:#fff;border:none;border-radius:4px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;}
+@media(max-width:600px){.calc-grid{grid-template-columns:1fr;}.calc-res button{width:100%;}}
 .seo-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0;}.seo-table{width:100%;border-collapse:collapse;font-size:14px;min-width:320px;}
 .seo-table th{background:var(--dark);color:#fff;padding:10px 12px;text-align:left;font-family:'Oswald',sans-serif;}
 .seo-table td{padding:10px 12px;border-bottom:1px solid #eee;}
@@ -362,6 +370,7 @@ window.buildMetaDescription = function(P) {
     a.btn-primary { color: #fff !important; }
   </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://metal-avikom.com.ua/cherniy-lom.html", "primaryImageOfPage": {"@type": "ImageObject", "url": "https://metal-avikom.com.ua/img/cherniy-lom-avto.jpg", "width": 1600, "height": 1200}}</script>
+<script src="calc.js" defer></script>
 <link rel="stylesheet" href="/site.css">
 <script src="/forms.js"></script>
 </head>
@@ -441,16 +450,35 @@ window.buildMetaDescription = function(P) {
   <div class="cat-main">
     <div class="types-box">
       <h3>Что принимаем и цены</h3>
-      <ul><li><span>Чёрный лом (сталь, чугун)</span><span class="price" data-price="chern_lom">2 грн/кг</span></li><li><span>Арматура строительная</span><span class="price">существенно дороже</span></li><li><span>Трубы стальные</span><span class="price">существенно дороже</span></li><li><span>Металлопрофиль (уголок, швеллер)</span><span class="price">существенно дороже</span></li><li><span>Бытовая техника</span><span class="price"><span data-price-num="chern_lom">2</span> грн/кг + засор</span></li><li><span>Кузов автомобиля</span><span class="price">по договорённости</span></li></ul>
+      <ul><li><span>Чёрный лом (сталь, чугун)</span><span class="price" data-price="chern_lom">2 грн/кг</span></li><li><span>Арматура строительная</span><span class="price">существенно дороже</span></li><li><span>Трубы стальные</span><span class="price">существенно дороже</span></li><li><span>Металлопрофиль (уголок, швеллер)</span><span class="price">существенно дороже</span></li><li><span>Бытовая техника</span><span class="price"><span data-price-num="chern_lom">2</span> грн/кг, минус засор</span></li><li><span>Кузов автомобиля</span><span class="price">по договорённости</span></li></ul>
     </div>
     <div class="seo-body">
+    <h2>Сколько стоит тонна чёрного металла?</h2>
+    <p>Обычный чёрный лом (сталь, чугун) принимаем от <span data-price-num="chern_lom">2</span> грн за килограмм. Цена зависит от объёма. Вот сколько выйдет за ваш вес:</p>
+    <div class="seo-table-wrap"><table class="seo-table">
+      <tr><th>Вес</th><th>Сумма</th><th>Как сдать</th></tr>
+      <tr><td>50 кг</td><td>от <strong data-price-sum="chern_lom,50">100 грн</strong></td><td>Привозите на склад</td></tr>
+      <tr><td>100 кг</td><td>от <strong data-price-sum="chern_lom,100">200 грн</strong></td><td>Привозите на склад</td></tr>
+      <tr><td>500 кг</td><td>от <strong data-price-sum="chern_lom,500">1 000 грн</strong></td><td>Привозите на склад</td></tr>
+      <tr><td>1 тонна</td><td>от <strong data-price-sum="chern_lom,1000">2 000 грн</strong></td><td>Заберём бесплатно</td></tr>
+      <tr><td>5 тонн</td><td>от <strong data-price-sum="chern_lom,5000">10 000 грн</strong></td><td>Заберём бесплатно</td></tr>
+    </table></div>
+    <h3 style="margin-top:22px;">Посчитайте свой лом</h3>
+    <div class="calc" id="blackCalc" data-unit="грн" data-kg="кг" data-title="Чёрный лом">
+      <div class="calc-grid">
+        <label style="grid-column:1/-1;">Что сдаёте<select id="calc-type"><option value="chern_lom" data-kg="100">Металлолом на вес</option><option value="chern_lom" data-kg="48">Чугунная батарея, 8 секций</option><option value="chern_lom" data-kg="100">Чугунная ванна</option><option value="chern_lom" data-kg="65">Стиральная машина</option><option value="chern_lom" data-kg="60">Холодильник</option><option value="chern_lom" data-kg="45">Газовая плита</option></select></label>
+        <label>Вес, кг<input id="calc-kg" type="number" inputmode="decimal" min="0" step="0.5" value="100"></label>
+        <label>Количество<input id="calc-qty" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+      </div>
+      <div class="calc-res"><div class="calc-sum" id="calc-sum" aria-live="polite"></div><button type="button" id="calc-btn">Оставить заявку</button></div>
+    </div>
+    <p>Вес предметов примерный, можете вписать свой. В бытовой технике есть пластик и резина, их вес вычтем. Арматура, трубы и металлопрофиль стоят дороже: цену спросите по телефону <a href="tel:+380503179317" style="color:var(--red);font-weight:700;">050 317 93 17</a>.</p>
+
 
     <h2>Куда сдать или продать чёрный металлолом в Одессе?</h2>
     <p>Хотите <strong>сдать чёрный металл</strong>, <strong>продать металлолом</strong>, <strong>отвезти старое железо</strong> или <strong>куда деть ненужный металл</strong>? Компания «<a href="/#prices" style="color:var(--red);font-weight:700;text-decoration:underline;">Авто-Виком» принимает чёрный лом в Одессе</a> с 1998 года. Честное взвешивание, <a href="/#prices" style="color:var(--red);font-weight:700;text-decoration:underline;">оплата сразу</a>, <a href="/#map" style="color:var(--red);font-weight:700;text-decoration:underline;">бесплатный вывоз</a> от 1 тонны.</p>
     <p>Принимаем от частных лиц и предприятий во всех районах Одессы: <strong>Суворовский, Малиновский, Киевский, Приморский</strong>. Работаем также с Черноморском, Южным, Беляевкой, Овидиополем, Измаилом.</p>
 
-    <img class="cat-photo" src="img/cherniy-lom-avto.webp" alt="Сдать авто на металлолом в Одессе — приём чёрного лома" onclick="openLightbox(this)" style="cursor:zoom-in">
-    <img class="cat-photo" src="img/crane.webp" alt="Погрузка чёрного металлолома краном — вывоз по Одессе" onclick="openLightbox(this)" style="cursor:zoom-in">
     <h2>Виды чёрного лома — что принимаем</h2>
     <div class="seo-table-wrap"><table class="seo-table">
       <tr><th>Вид лома</th><th>Описание</th><th>Цена</th></tr>
@@ -459,17 +487,39 @@ window.buildMetaDescription = function(P) {
       <tr><td>Арматура</td><td>Строительная арматура после сноса зданий</td><td>существенно дороже</td></tr>
       <tr><td>Трубы стальные</td><td>Водопроводные, газовые, профильные трубы</td><td>существенно дороже</td></tr>
       <tr><td>Металлопрофиль</td><td>Уголок, швеллер, двутавр, профнастил</td><td>существенно дороже</td></tr>
-      <tr><td>Бытовая техника</td><td>Холодильники, стиральные машины, плиты, водонагреватели</td><td><span data-price-num="chern_lom">2</span> грн/кг + засор</td></tr>
+      <tr><td>Бытовая техника</td><td>Холодильники, стиральные машины, плиты, водонагреватели</td><td><span data-price-num="chern_lom">2</span> грн/кг, минус засор</td></tr>
       <tr><td>Авто кузов</td><td>Кузов легкового или грузового автомобиля</td><td>по договорённости</td></tr>
     </table></div>
     <div class="ibox">💡 <strong>Арматура, трубы и металлопрофиль</strong> принимаются по цене существенно выше обычного лома — это ликвидный товар для строительства. Уточняйте цену по телефону <a href="tel:+380503179317" style="color:var(--red);">050 317 93 17</a></div>
+
+    <h2>Вывоз металлолома в Одессе</h2>
+    <p>От 1 тонны вывозим металлолом <strong>бесплатно</strong> по Одессе и области: из частных домов, с дач, со складов и предприятий. Если лома меньше, привозите его на склад, ул. Олега Андрійця 9а.</p>
+    <img class="cat-photo" src="img/truck-loading.webp" alt="Вывоз металлолома в Одессе: погрузка в фуру на складе Авто-Виком" onclick="openLightbox(this)" style="cursor:zoom-in">
+    <p>Чтобы мы быстрее назвали цену и день вывоза, скажите по телефону <a href="tel:+380503179317" style="color:var(--red);font-weight:700;">050 317 93 17</a>:</p>
+    <ul>
+      <li><strong>Что за металл:</strong> конструкции, трубы, чугун, техника.</li>
+      <li><strong>Сколько его:</strong> примерный вес или размеры. Можно прислать фото в <a href="https://t.me/Spiritus_est" target="_blank" style="color:var(--red);font-weight:700;">Telegram</a>.</li>
+      <li><strong>Где он лежит</strong> и может ли подъехать грузовая машина.</li>
+      <li><strong>Нужен ли демонтаж.</strong> Разбираем металлические конструкции, ограждения, ворота, гаражи.</li>
+    </ul>
+
+    <h2>Сдать машину на металлолом в Одессе</h2>
+    <p>Принимаем кузова легковых и грузовых автомобилей. Цена договорная: она зависит от веса и от того, что осталось в машине. Позвоните <a href="tel:+380503179317" style="color:var(--red);font-weight:700;">050 317 93 17</a>, назовите модель и состояние, и мы скажем цену и какие нужны документы.</p>
+    <img class="cat-photo" src="img/cherniy-lom-avto.webp" alt="Сдать авто на металлолом в Одессе — приём чёрного лома" onclick="openLightbox(this)" style="cursor:zoom-in">
+    <p>Некоторые детали выгоднее сдать отдельно, они дороже чёрного лома:</p>
+    <ul>
+      <li><a href="akb.html" style="color:var(--red);font-weight:700;">Аккумулятор</a>: до <span data-price-num="akb_w">23</span> грн/кг.</li>
+      <li><a href="alyuminiy.html" style="color:var(--red);font-weight:700;">Алюминиевый двигатель и коробка</a>: <span data-price-num="aly_mot">65</span> грн/кг.</li>
+      <li><a href="alyuminiy.html" style="color:var(--red);font-weight:700;">Алюминиевый радиатор</a>: <span data-price-num="aly_rad">55</span> грн/кг.</li>
+      <li><a href="latun.html" style="color:var(--red);font-weight:700;">Медно-латунный радиатор</a>: <span data-price-num="latun">306</span> грн/кг.</li>
+    </ul>
 
     <h2>Приём чугуна в Одессе</h2>
     <p>Принимаем все виды чугунного лома: <strong>старые батареи отопления</strong> (чугунные секции), чугунные люки, плиты, сковороды, детали двигателей, чугунное литьё. Цена — от <span data-price-num="chern_lom">2</span> грн/кг. Чугун тяжелее стали — обычная секция батареи весит 4-8 кг, целая батарея из 8 секций — 32-64 кг = <span data-price-weight="chern_lom,32,64">64–128 грн</span>.</p>
 
     <h2>Приём бытовой техники в Одессе</h2>
     <p>Принимаем <strong>холодильники, стиральные машины, газовые и электрические плиты, водонагреватели, бойлеры, кондиционеры, микроволновки</strong> и другую бытовую технику. Цена — от <span data-price-num="chern_lom">2</span> грн/кг с учётом засора (пластик, резина, медь внутри). Техника не нужна рабочая — принимаем сломанную, ржавую, любого возраста.</p>
-    <p>Не нужно разбирать технику — везите как есть. При большом количестве (несколько единиц или более) — организуем бесплатный вывоз.</p>
+    <p>Не нужно разбирать технику — везите как есть. От 1 тонны вывезем бесплатно.</p>
 
     <h2>Куда деть старые батареи отопления в Одессе?</h2>
     <p>После замены отопления остаются чугунные или стальные батареи. Не выбрасывайте! Принимаем чугунные секции от <span data-price-num="chern_lom">2</span> грн/кг, стальные панельные батареи — также от <span data-price-num="chern_lom">2</span> грн/кг. Привозите на склад или звоните — выедем при объёме от 1 тонны.</p>
@@ -477,19 +527,12 @@ window.buildMetaDescription = function(P) {
     <h2>Арматура и трубы — почему дороже?</h2>
     <p>Строительная арматура, стальные трубы и металлопрофиль (уголок, швеллер, двутавр) принимаются по значительно более высокой цене, чем обычный металлолом. Это связано с тем, что такой металл сразу пригоден для повторного использования в строительстве и ремонте. Точную цену называем после осмотра — звоните по телефону 050 317 93 17.</p>
 
-    <h2>Скупка металлолома в Одессе — демонтаж и вывоз</h2>
-    <p>Мы не только принимаем лом — мы также помогаем от него избавиться:</p>
-    <ul>
-      <li>Демонтаж металлических конструкций, ограждений, ворот, гаражей</li>
-      <li>Вывоз металлолома с частных домов, дач, предприятий</li>
-      <li>Погрузка и транспортировка любого объёма</li>
-      <li>Бесплатный вывоз при объёме от 1 тонны по Одессе и области</li>
-    </ul>
+    
 
       <h2>Как сдать</h2>
       <div class="steps-row"><div class="step-c"><div class="step-num">1</div><h4>Позвоните</h4><p>050 317 93 17</p></div><div class="step-c"><div class="step-num">2</div><h4>Привезите</h4><p>ул. Олега Андрійця 9а</p></div><div class="step-c"><div class="step-num">3</div><h4>Взвешивание</h4><p>Поверенные весы</p></div><div class="step-c"><div class="step-num">4</div><h4>Оплата</h4><p>Сразу на карту</p></div></div>
       <h2>FAQ</h2>
-      <div class="faq-list"><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Куда сдать чёрный металлолом в Одессе?<span class="arr">▼</span></button><div class="faq-a">Авто-Виком, ул. Олега Андрійця 9а (Суворовский район). Пн–Пт 8:30–17:00. Тел.: 050 317 93 17. Оплата сразу.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Сколько стоит чёрный лом в Одессе?<span class="arr">▼</span></button><div class="faq-a">От <span data-price-num="chern_lom">2</span> грн/кг. Арматура, трубы, металлопрофиль — существенно дороже. Уточняйте по телефону 050 317 93 17.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Куда сдать старые чугунные батареи в Одессе?<span class="arr">▼</span></button><div class="faq-a">Принимаем чугунные батареи (секции) по цене от <span data-price-num="chern_lom">2</span> грн/кг. Обычная секция 4-8 кг = <span data-price-weight="chern_lom,4,8">8–16 грн</span>, целая батарея из 8 секций — <span data-price-weight="chern_lom,32,64">64–128 грн</span>.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Принимаете холодильники и стиральные машины?<span class="arr">▼</span></button><div class="faq-a">Да, принимаем всю бытовую технику: холодильники, стиральные машины, плиты, водонагреватели. Цена от <span data-price-num="chern_lom">2</span> грн/кг с учётом засора.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Куда отвезти ненужное железо после ремонта?<span class="arr">▼</span></button><div class="faq-a">Привозите на наш склад — ул. Олега Андрійця 9а. Принимаем любой чёрный металл: обрезки труб, уголок, швеллер, листы, арматуру.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Почему арматура дороже обычного лома?<span class="arr">▼</span></button><div class="faq-a">Строительная арматура, трубы и металлопрофиль пригодны для повторного использования в строительстве, поэтому стоят существенно дороже. Уточняйте цену по телефону.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Есть ли бесплатный вывоз металлолома?<span class="arr">▼</span></button><div class="faq-a">Да! При объёме от 1 тонны выезжаем бесплатно по Одессе и области. Проводим демонтаж, погрузку и вывоз.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Принимаете ли лом от сноса зданий?<span class="arr">▼</span></button><div class="faq-a">Да, работаем с крупными партиями от сноса и демонтажа. Выедем на объект, оценим и организуем вывоз. Звоните для согласования.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Принимаете ли металл от предприятий и заводов?<span class="arr">▼</span></button><div class="faq-a">Да, работаем с юрлицами. Выдаём все документы: акты приёмки, накладные. Работаем официально.</div></div></div>
+      <div class="faq-list"><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Сколько стоит сдать машину на металлолом?<span class="arr">▼</span></button><div class="faq-a">Цена договорная: она зависит от веса и комплектности. Позвоните по телефону 050 317 93 17, назовите модель и состояние машины.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Куда сдать чёрный металлолом в Одессе?<span class="arr">▼</span></button><div class="faq-a">Авто-Виком, ул. Олега Андрійця 9а (Суворовский район). Пн–Пт 8:30–17:00. Тел.: 050 317 93 17. Оплата сразу.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Сколько стоит чёрный лом в Одессе?<span class="arr">▼</span></button><div class="faq-a">От <span data-price-num="chern_lom">2</span> грн/кг. Арматура, трубы, металлопрофиль — существенно дороже. Уточняйте по телефону 050 317 93 17.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Куда сдать старые чугунные батареи в Одессе?<span class="arr">▼</span></button><div class="faq-a">Принимаем чугунные батареи (секции) по цене от <span data-price-num="chern_lom">2</span> грн/кг. Обычная секция 4-8 кг = <span data-price-weight="chern_lom,4,8">8–16 грн</span>, целая батарея из 8 секций — <span data-price-weight="chern_lom,32,64">64–128 грн</span>.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Принимаете холодильники и стиральные машины?<span class="arr">▼</span></button><div class="faq-a">Да, принимаем всю бытовую технику: холодильники, стиральные машины, плиты, водонагреватели. Цена от <span data-price-num="chern_lom">2</span> грн/кг с учётом засора.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Куда отвезти ненужное железо после ремонта?<span class="arr">▼</span></button><div class="faq-a">Привозите на наш склад — ул. Олега Андрійця 9а. Принимаем любой чёрный металл: обрезки труб, уголок, швеллер, листы, арматуру.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Почему арматура дороже обычного лома?<span class="arr">▼</span></button><div class="faq-a">Строительная арматура, трубы и металлопрофиль пригодны для повторного использования в строительстве, поэтому стоят существенно дороже. Уточняйте цену по телефону.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Есть ли бесплатный вывоз металлолома?<span class="arr">▼</span></button><div class="faq-a">Да! При объёме от 1 тонны выезжаем бесплатно по Одессе и области. Проводим демонтаж, погрузку и вывоз.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Принимаете ли лом от сноса зданий?<span class="arr">▼</span></button><div class="faq-a">Да, работаем с крупными партиями от сноса и демонтажа. Выедем на объект, оценим и организуем вывоз. Звоните для согласования.</div></div><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Принимаете ли металл от предприятий и заводов?<span class="arr">▼</span></button><div class="faq-a">Да, работаем с юрлицами. Выдаём все документы: акты приёмки, накладные. Работаем официально.</div></div></div>
       <h2>Другие металлы</h2>
       <div class="other-metals"><a href="med.html">🟤 Медь</a><a href="alyuminiy.html">🔩 Алюминий</a><a href="latun.html">🔶 Латунь</a><a href="nerzhavejka.html">⚙️ Нержавейка</a><a href="akb.html">🔋 АКБ</a></div>
     </div>
