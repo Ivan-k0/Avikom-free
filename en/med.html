@@ -446,7 +446,7 @@ window.buildMetaDescription = function(P) {
       <ul>
         <li><span>Bright copper (Millberry)</span><span class="price" data-price="med_blesk">500 UAH/kg</span></li>
         <li><span>Copper mix</span><span class="price" data-price-mix="med">-0.5% → 480 UAH/kg</span></li>
-        <li><span>Insulated cable</span><span class="price">by negotiation</span></li>
+        <li><span>Insulated cable</span><span class="price" data-price-range="kabel_min,kabel_max">150–250 UAH/kg</span></li>
         <li><span>Copper pipes</span><span class="price" data-price="med">480 UAH/kg</span></li>
         <li><span>Copper shavings</span><span class="price">by negotiation</span></li>
         <li><span>Motor windings</span><span class="price">by negotiation</span></li>
@@ -472,7 +472,7 @@ window.buildMetaDescription = function(P) {
       </div>
       <div class="calc-res"><div class="calc-sum" id="calc-sum" aria-live="polite"></div><button type="button" id="calc-btn">Send a request</button></div>
     </div>
-    <p>The price of insulated cable, shavings and windings depends on how much copper they contain. We will tell you by phone at <a href="tel:+380503179317" style="color:var(--red);font-weight:700;">050 317 93 17</a> or on site.</p>
+    <p>We buy insulated cable at <span data-price-range="kabel_min,kabel_max">150–250 UAH/kg</span>: the more copper it contains, the higher the price. For shavings and windings, ask for a price by phone at <a href="tel:+380503179317" style="color:var(--red);font-weight:700;">050 317 93 17</a> or on site.</p>
 
     <img class="cat-photo" src="../img/copper1.webp" alt="Bright copper scrap bought in Odessa">
     <img class="cat-photo" src="../img/copper2.webp" alt="Copper cable and wire at Avto-Vikom, Odessa">
@@ -485,8 +485,8 @@ window.buildMetaDescription = function(P) {
         <tr><th>Type</th><th>Description</th><th>Price</th></tr>
         <tr><td>Bright copper (Millberry)</td><td>Clean wire without insulation or oxidation. Bright orange shine. Top grade.</td><td><span data-price="med_blesk">500 UAH/kg</span></td></tr>
         <tr><td>Copper mix</td><td>Oxidised wire, items with solder, fittings, plumbing fixtures</td><td><span data-price-mix="med">-0.5% → 480 UAH/kg</span></td></tr>
-        <tr><td>PVC insulated cable</td><td>Wires without stripping. Price based on copper content %</td><td>by negotiation</td></tr>
-        <tr><td>Rubber insulated cable</td><td>Power cables, armoured cable</td><td>by negotiation</td></tr>
+        <tr><td>PVC insulated cable</td><td>Wires without stripping. Price based on copper content %</td><td><span data-price-range="kabel_min,kabel_max">150–250 UAH/kg</span></td></tr>
+        <tr><td>Rubber insulated cable</td><td>Power cables, armoured cable</td><td><span data-price-range="kabel_min,kabel_max">150–250 UAH/kg</span></td></tr>
         <tr><td>Copper shavings</td><td>Industrial turning waste</td><td>by negotiation</td></tr>
         <tr><td>Copper pipes</td><td>Water, gas, heat exchanger pipes</td><td><span data-price="med">480 UAH/kg</span></td></tr>
         <tr><td>Burnt wires</td><td>Wires after insulation burning</td><td>below market</td></tr>
