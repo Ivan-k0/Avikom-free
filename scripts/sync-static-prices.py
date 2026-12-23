@@ -79,6 +79,23 @@ def repl_data_price_weight(m):
     unit = " UAH" if "UAH" in content else " грн"
     return f"{open_tag}{lo}–{hi}{unit}{close_tag}"
 
+def repl_data_price_sum(m):
+    """data-price-sum="key,kg" -> exact money for that weight."""
+    open_tag, spec, content, close_tag = m.group(1), m.group(2), m.group(3), m.group(4)
+    key, kg = [x.strip() for x in spec.split(",")]
+    money = f"{PRICES[key] * int(kg):,}".replace(",", "\u00a0")
+    return f"{open_tag}{money}{' UAH' if 'UAH' in content else ' грн'}{close_tag}"
+
+def sync_offers(text):
+    """Copy the badge price into the Service structured data, so Google never sees an old one."""
+    badge = re.search(r'class="price-badge"[^>]*>([^<]*)<', text)
+    nums = [int(n) for n in re.findall(r"\d+", badge.group(1))] if badge else []
+    if not nums:
+        return text
+    for key, value in (("lowPrice", min(nums)), ("highPrice", max(nums)), ("price", nums[0])):
+        text = re.sub(rf'("{key}": ")\d+(")', rf"\g<1>{value}\g<2>", text)
+    return text
+
 def sync_meta(text):
     """Fill the three description tags from the page's own window.buildMetaDescription template."""
     m = re.search(r"window\.buildMetaDescription = function\(P\) \{\s*return (.*?);\s*\};", text, re.S)
@@ -94,6 +111,7 @@ PATTERNS = [
     (re.compile(r'(<' + TAG + r'[^>]*\bdata-price-mix="([\w]+)"[^>]*>)([^<]*)(</' + TAG + r'>)'), repl_data_price_mix),
     (re.compile(r'(<' + TAG + r'[^>]*\bdata-price-num="([\w]+)"[^>]*>)([^<]*)(</' + TAG + r'>)'), repl_data_price_num),
     (re.compile(r'(<' + TAG + r'[^>]*\bdata-price-weight="([\w., ]+)"[^>]*>)([^<]*)(</' + TAG + r'>)'), repl_data_price_weight),
+    (re.compile(r'(<' + TAG + r'[^>]*\bdata-price-sum="([\w, ]+)"[^>]*>)([^<]*)(</' + TAG + r'>)'), repl_data_price_sum),
 ]
 
 total_files = 0
@@ -103,7 +121,7 @@ for fp in glob.glob(os.path.join(REPO, "**/*.html"), recursive=True):
     new_text = text
     for pattern, repl in PATTERNS:
         new_text = pattern.sub(repl, new_text)
-    new_text = sync_meta(new_text)
+    new_text = sync_offers(sync_meta(new_text))
     scanned += 1
     if new_text != text:
         open(fp, "w", encoding="utf-8").write(new_text)

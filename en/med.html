@@ -20,9 +20,10 @@
   <meta property="og:title" content="Sell Copper Scrap in Odessa — Price per kg 2026 | Avto-Vikom">
   <meta property="og:description" content="Where to sell copper scrap in Odessa? Avto-Vikom — 480–500 UAH/kg. Bright copper, mix, cable, shavings. Free pickup from 1 tonne. Call: +380 50 317 93 17.">
   <meta property="og:url" content="https://metal-avikom.com.ua/en/med.html">
+  <meta name="robots" content="max-image-preview:large">
   <meta property="og:image" content="https://metal-avikom.com.ua/img/copper1.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="900">
+  <meta property="og:image:width" content="900">
+  <meta property="og:image:height" content="675">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sell Copper Scrap in Odessa — Price per kg 2026 | Avto-Vikom">
@@ -55,10 +56,9 @@
   },
   "offers": {
     "@type": "AggregateOffer",
-    "lowPrice": "502",
-    "highPrice": "515",
+    "lowPrice": "480",
+    "highPrice": "500",
     "priceCurrency": "UAH",
-    "priceValidUntil": "2026-08-27",
     "offerCount": "1"
   }
 }
@@ -127,6 +127,15 @@ nav a:hover{color:var(--red);}
 .seo-body ul{list-style:none;padding:0;margin-bottom:16px;}
 .seo-body ul li{font-size:15px;color:#444;padding:8px 0;border-bottom:1px solid #f0f0f0;display:flex;gap:8px;align-items:flex-start;}
 .seo-body ul li::before{content:'→';color:var(--red);flex-shrink:0;margin-top:2px;}
+.cat-photo{width:100%;border-radius:8px;margin:20px 0;display:block;}
+.calc{background:#242424;border:1px solid #333;border-radius:8px;padding:20px;margin:16px 0;}
+.calc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.calc label{display:block;font-size:13px;font-weight:700;color:#ccc;}
+.calc select,.calc input{display:block;width:100%;margin-top:5px;padding:10px 12px;font:inherit;font-size:16px;font-weight:400;background:#333;border:1px solid #555;border-radius:6px;color:#eee;}
+.calc-res{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:18px;}
+.calc-sum{font-family:'Oswald',sans-serif;font-size:28px;font-weight:700;color:#f0ece6;}
+.calc-res button{background:var(--red);color:#fff;border:none;border-radius:4px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;}
+@media(max-width:600px){.calc-grid{grid-template-columns:1fr;}.calc-res button{width:100%;}}
 .seo-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0;}.seo-table{width:100%;border-collapse:collapse;font-size:14px;min-width:320px;}
 .seo-table th{background:var(--dark);color:#fff;padding:10px 12px;text-align:left;font-family:'Oswald',sans-serif;}
 .seo-table td{padding:10px 12px;border-bottom:1px solid #eee;}
@@ -353,6 +362,8 @@ window.buildMetaDescription = function(P) {
     .btn-primary { background: var(--red) !important; color: #fff !important; }
     a.btn-primary { color: #fff !important; }
   </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://metal-avikom.com.ua/en/med.html", "primaryImageOfPage": {"@type": "ImageObject", "url": "https://metal-avikom.com.ua/img/copper1.jpg", "width": 900, "height": 675}}</script>
+<script src="../calc.js" defer></script>
 </head>
 <body>
 <div class="modal-overlay" id="callbackModal">
@@ -440,6 +451,29 @@ window.buildMetaDescription = function(P) {
       </ul>
     </div>
     <div class="seo-body">
+
+    <h2>How much is 1 kg of copper today?</h2>
+    <p>We pay <span data-price-num="med_blesk">500</span> UAH per kilogram for bright copper and <span data-price-num="med">480</span> UAH for mix and pipes. Here is what your weight comes to:</p>
+    <div class="seo-table-wrap"><table class="seo-table">
+      <tr><th>Weight</th><th>Bright copper</th><th>Mix and pipes</th></tr>
+      <tr><td>1 kg</td><td><strong data-price-sum="med_blesk,1">500 UAH</strong></td><td><strong data-price-sum="med,1">480 UAH</strong></td></tr>
+      <tr><td>5 kg</td><td><strong data-price-sum="med_blesk,5">2 500 UAH</strong></td><td><strong data-price-sum="med,5">2 400 UAH</strong></td></tr>
+      <tr><td>10 kg</td><td><strong data-price-sum="med_blesk,10">5 000 UAH</strong></td><td><strong data-price-sum="med,10">4 800 UAH</strong></td></tr>
+      <tr><td>50 kg</td><td><strong data-price-sum="med_blesk,50">25 000 UAH</strong></td><td><strong data-price-sum="med,50">24 000 UAH</strong></td></tr>
+      <tr><td>100 kg</td><td><strong data-price-sum="med_blesk,100">50 000 UAH</strong></td><td><strong data-price-sum="med,100">48 000 UAH</strong></td></tr>
+    </table></div>
+    <h3 style="margin-top:22px;">Calculate your copper</h3>
+    <div class="calc" id="medCalc" data-unit="UAH" data-kg="kg" data-title="Copper">
+      <div class="calc-grid">
+        <label>Type<select id="calc-type"><option value="med_blesk">Bright copper (clean wire)</option><option value="med">Copper mix</option><option value="med">Copper pipes</option></select></label>
+        <label>Weight, kg<input id="calc-kg" type="number" inputmode="decimal" min="0" step="0.5" value="10"></label>
+      </div>
+      <div class="calc-res"><div class="calc-sum" id="calc-sum" aria-live="polite"></div><button type="button" id="calc-btn">Send a request</button></div>
+    </div>
+    <p>The price of insulated cable, shavings and windings depends on how much copper they contain. We will tell you by phone at <a href="tel:+380503179317" style="color:var(--red);font-weight:700;">050 317 93 17</a> or on site.</p>
+
+    <img class="cat-photo" src="../img/copper1.webp" alt="Bright copper scrap bought in Odessa">
+    <img class="cat-photo" src="../img/copper2.webp" alt="Copper cable and wire at Avto-Vikom, Odessa">
       <h2>Where to sell copper scrap in Odessa?</h2>
       <p>If you want to <strong>sell copper scrap</strong>, <strong>copper cable</strong> or <strong>copper pipes</strong> — Avto-Vikom has been buying all types of copper since 1998. We work directly with metallurgical plants, so we pay more than middlemen. Bring your scrap to <strong>Oleha Andriytsya St. 9a</strong> or call us — we'll come pick up loads from 1 tonne for free.</p>
       <p>Residents and businesses across Odessa search for <em>where to sell copper for the best price</em>, <em>copper cable buyer in Odessa</em>, or <em>scrap copper collection point nearby</em>. Avto-Vikom is your answer. We operate in Suvorovsky, Malinovsky, Kyivsky and Primorsky districts, and accept scrap from the whole region: Chornomorsk, Yuzhne, Bilyaivka, Ovidiopol.</p>
@@ -459,7 +493,7 @@ window.buildMetaDescription = function(P) {
       <div class="ibox">💡 Not sure what grade you have? Bring it in — we'll analyse it free with a <strong>spectral analyser</strong> on the spot in 30 seconds.</div>
 
       <h2>Where copper scrap comes from</h2>
-      <p>Over 27 years we've accepted copper from all kinds of sources. Private individuals bring <strong>old plumbing fixtures</strong> (taps, mixers, pipes) after renovation, <strong>copper wire</strong> from rewiring jobs, radiators from old cars and boilers. Factories and businesses bring <strong>production offcuts</strong>, copper shavings from machining, and decommissioned electrical equipment. Electricians bring cable offcuts left over from wiring installations.</p>
+      <p>Over 28 years we've accepted copper from all kinds of sources. Private individuals bring <strong>old plumbing fixtures</strong> (taps, mixers, pipes) after renovation, <strong>copper wire</strong> from rewiring jobs, radiators from old cars and boilers. Factories and businesses bring <strong>production offcuts</strong>, copper shavings from machining, and decommissioned electrical equipment. Electricians bring cable offcuts left over from wiring installations.</p>
       <p>Car workshops bring copper-brass radiators, starter and alternator windings. Construction companies bring copper earthing bars and wiring remnants. All accepted with no minimum — from 1 kg.</p>
 
       <h2>What affects the copper price per kilogram</h2>
@@ -481,7 +515,7 @@ window.buildMetaDescription = function(P) {
 
       <h2>Where to get the best copper price in Odessa?</h2>
       <p>Avto-Vikom pays <strong><a href="/#prices" style="color:var(--red);font-weight:700;text-decoration:underline;"><span data-price-num="med_blesk">500</span> UAH/kg for bright copper</a></strong> and <strong><span data-price-num="med">480</span> UAH/kg for copper mix</strong> — one of the best prices in Odessa. We're not middlemen — we work directly with recycling plants, so we can pay more. Prices update daily on our <a href="https://t.me/avikom1998" target="_blank" style="color:var(--red);">Telegram @avikom1998</a>.</p>
-      <p>Middlemen and small collection points add their margin — around 15–25 UAH per kg. We have no such margin: the metal goes straight to processing. That's why clients have been coming back to us for 27 years.</p>
+      <p>Middlemen and small collection points add their margin — around 15–25 UAH per kg. We have no such margin: the metal goes straight to processing. That's why clients have been coming back to us for 28 years.</p>
 
       <h2>Tips for selling copper at the best price</h2>
       <ul>

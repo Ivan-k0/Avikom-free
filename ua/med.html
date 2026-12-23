@@ -20,9 +20,10 @@
   <meta property="og:title" content="Ціна на мідь в Одесі 2026 — здати, продати | Авто-Віком">
   <meta property="og:description" content="Ціна на мідь в Одесі — 480–500 грн/кг у Авто-Віком. Блиск, мікс, кабель, стружка. Чесне зважування, вивіз від 1 т безкоштовно. Тел.: 050 317 93 17.">
   <meta property="og:url" content="https://metal-avikom.com.ua/ua/med.html">
+  <meta name="robots" content="max-image-preview:large">
   <meta property="og:image" content="https://metal-avikom.com.ua/img/copper1.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="900">
+  <meta property="og:image:width" content="900">
+  <meta property="og:image:height" content="675">
   <meta property="og:locale" content="uk_UA">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ціна на мідь в Одесі 2026 — здати, продати | Авто-Віком">
@@ -55,10 +56,9 @@
   },
   "offers": {
     "@type": "AggregateOffer",
-    "lowPrice": "515",
-    "highPrice": "530",
+    "lowPrice": "480",
+    "highPrice": "500",
     "priceCurrency": "UAH",
-    "priceValidUntil": "2026-09-24",
     "offerCount": "1"
   }
 }
@@ -129,6 +129,14 @@ nav a:hover{color:var(--red);}
 .seo-body ul{list-style:none;padding:0;margin-bottom:16px;}
 .seo-body ul li{font-size:15px;color:#444;padding:8px 0;border-bottom:1px solid #f0f0f0;display:flex;gap:8px;align-items:flex-start;}
 .seo-body ul li::before{content:'→';color:var(--red);flex-shrink:0;margin-top:2px;}
+.calc{background:#242424;border:1px solid #333;border-radius:8px;padding:20px;margin:16px 0;}
+.calc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.calc label{display:block;font-size:13px;font-weight:700;color:#ccc;}
+.calc select,.calc input{display:block;width:100%;margin-top:5px;padding:10px 12px;font:inherit;font-size:16px;font-weight:400;background:#333;border:1px solid #555;border-radius:6px;color:#eee;}
+.calc-res{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:18px;}
+.calc-sum{font-family:'Oswald',sans-serif;font-size:28px;font-weight:700;color:#f0ece6;}
+.calc-res button{background:var(--red);color:#fff;border:none;border-radius:4px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;}
+@media(max-width:600px){.calc-grid{grid-template-columns:1fr;}.calc-res button{width:100%;}}
 .seo-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0;}.seo-table{width:100%;border-collapse:collapse;font-size:14px;min-width:320px;}
 .seo-table th{background:var(--dark);color:#fff;padding:10px 12px;text-align:left;font-family:'Oswald',sans-serif;}
 .seo-table td{padding:10px 12px;border-bottom:1px solid #eee;}
@@ -362,6 +370,8 @@ window.buildMetaDescription = function(P) {
     .btn-primary { background: var(--red) !important; color: #fff !important; }
     a.btn-primary { color: #fff !important; }
   </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://metal-avikom.com.ua/ua/med.html", "primaryImageOfPage": {"@type": "ImageObject", "url": "https://metal-avikom.com.ua/img/copper1.jpg", "width": 900, "height": 675}}</script>
+<script src="../calc.js" defer></script>
 </head>
 <body>
 <div class="modal-overlay" id="callbackModal">
@@ -443,6 +453,26 @@ window.buildMetaDescription = function(P) {
     </div>
     <div class="seo-body">
 
+    <h2>Скільки коштує 1 кг міді сьогодні?</h2>
+    <p>Мідь-блиск приймаємо по <span data-price-num="med_blesk">500</span> грн за кілограм, мікс і труби по <span data-price-num="med">480</span> грн. Ось скільки вийде за вашу вагу:</p>
+    <div class="seo-table-wrap"><table class="seo-table">
+      <tr><th>Вага</th><th>Мідь-блиск</th><th>Мікс і труби</th></tr>
+      <tr><td>1 кг</td><td><strong data-price-sum="med_blesk,1">500 грн</strong></td><td><strong data-price-sum="med,1">480 грн</strong></td></tr>
+      <tr><td>5 кг</td><td><strong data-price-sum="med_blesk,5">2 500 грн</strong></td><td><strong data-price-sum="med,5">2 400 грн</strong></td></tr>
+      <tr><td>10 кг</td><td><strong data-price-sum="med_blesk,10">5 000 грн</strong></td><td><strong data-price-sum="med,10">4 800 грн</strong></td></tr>
+      <tr><td>50 кг</td><td><strong data-price-sum="med_blesk,50">25 000 грн</strong></td><td><strong data-price-sum="med,50">24 000 грн</strong></td></tr>
+      <tr><td>100 кг</td><td><strong data-price-sum="med_blesk,100">50 000 грн</strong></td><td><strong data-price-sum="med,100">48 000 грн</strong></td></tr>
+    </table></div>
+    <h3 style="margin-top:22px;">Порахуйте свою мідь</h3>
+    <div class="calc" id="medCalc" data-unit="грн" data-kg="кг" data-title="Мідь">
+      <div class="calc-grid">
+        <label>Вид<select id="calc-type"><option value="med_blesk">Мідь-блиск (чиста жила)</option><option value="med">Мідь мікс</option><option value="med">Мідні труби</option></select></label>
+        <label>Вага, кг<input id="calc-kg" type="number" inputmode="decimal" min="0" step="0.5" value="10"></label>
+      </div>
+      <div class="calc-res"><div class="calc-sum" id="calc-sum" aria-live="polite"></div><button type="button" id="calc-btn">Залишити заявку</button></div>
+    </div>
+    <p>Ціна кабелю в ізоляції, стружки та обмоток залежить від того, скільки в них міді. Назвемо її телефоном <a href="tel:+380503179317" style="color:var(--red);font-weight:700;">050 317 93 17</a> або на місці.</p>
+
     <h2>Куди здати або продати мідь в Одесі?</h2>
     <p>Якщо ви хочете <strong>здати мідь</strong>, <strong>продати мідний брухт</strong> або <strong>відвезти мідний кабель</strong> — компанія «Авто-Віком» приймає всі види міді з 1998 року. Ми працюємо напряму з металургійними заводами, тому платимо більше посередників. Привезіть брухт на склад за адресою <strong>вул. Олега Андрійця 9а</strong> або зателефонуйте — і ми самі приїдемо за партією від 1 тонни.</p>
     <p>Багато жителів Одеси шукають <em>де приймають мідь дорожче за все</em>, <em>куди продати мідний кабель</em>, <em>куплю мідь дорого Одеса</em> або <em>пункт прийому міді поряд</em>. Авто-Віком — ваша відповідь. Працюємо у Суворовському, Малиновському, Київському та Приморському районах, приймаємо брухт з усієї області: Чорноморськ, Южне, Біляївка, Овідіополь.</p>
@@ -464,7 +494,7 @@ window.buildMetaDescription = function(P) {
     <div class="ibox">💡 Не знаєте який у вас сорт? Привезіть — визначимо безкоштовним <strong>спектральним аналізом</strong> прямо на місці за 30 секунд.</div>
 
     <h2>Звідки найчастіше здають мідь</h2>
-    <p>За 27 років роботи ми приймаємо мідний брухт з найрізноманітніших джерел. Приватні особи приносять <strong>стару сантехніку</strong> (крани, змішувачі, труби) після заміни, <strong>мідний дріт</strong> і проводи після ремонту, радіатори від старих автомобілів і газових колонок. Підприємства та заводи здають <strong>виробничі обрізки</strong>, мідну стружку від токарної обробки, списане електроустаткування. Електромонтажники — обрізки кабелю після прокладки мереж.</p>
+    <p>За 28 років роботи ми приймаємо мідний брухт з найрізноманітніших джерел. Приватні особи приносять <strong>стару сантехніку</strong> (крани, змішувачі, труби) після заміни, <strong>мідний дріт</strong> і проводи після ремонту, радіатори від старих автомобілів і газових колонок. Підприємства та заводи здають <strong>виробничі обрізки</strong>, мідну стружку від токарної обробки, списане електроустаткування. Електромонтажники — обрізки кабелю після прокладки мереж.</p>
     <p>СТО та автосервіси здають мідно-латунні радіатори, обмотки стартерів і генераторів. Будівельні компанії — мідні шини заземлення, залишки проводки. Все це приймається без мінімального порогу — від 1 кг.</p>
 
     <h2>Від чого залежить ціна прийому міді за кілограм</h2>
@@ -486,7 +516,7 @@ window.buildMetaDescription = function(P) {
 
     <h2>Де приймають мідь в Одесі дорожче за все?</h2>
     <p>«Авто-Віком» пропонує <strong><a href="/#prices" style="color:var(--red);font-weight:700;text-decoration:underline;"><span data-price-num="med_blesk">500</span> грн/кг за мідь-блиск</a></strong> та <strong><span data-price-num="med">480</span> грн/кг за мідь-мікс</strong> — це одна з найкращих цін в Одесі. Ми не перекупники — працюємо напряму з заводами-переробниками, тому можемо платити більше. Ціни оновлюються щодня в нашому <a href="https://t.me/avikom1998" target="_blank" style="color:var(--red);">Telegram @avikom1998</a>.</p>
-    <p>Перекупники і дрібні пункти закладають свою маржу — 15–25 грн з кг. У нас цієї маржі немає: метал іде напряму на переробку. Саме тому 27 років поспіль до нас повертаються одні й ті самі клієнти.</p>
+    <p>Перекупники і дрібні пункти закладають свою маржу — 15–25 грн з кг. У нас цієї маржі немає: метал іде напряму на переробку. Саме тому 28 років поспіль до нас повертаються одні й ті самі клієнти.</p>
 
     <h2>Як продати мідь вигідно — поради</h2>
     <ul>
