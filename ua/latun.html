@@ -531,7 +531,6 @@ function sendCatForm(metal){var n=document.getElementById('sf-n').value.trim();v
 function toggleMenu(){var b=document.getElementById('burger'),m=document.getElementById('mobileMenu');b.classList.toggle('open');m.classList.toggle('open');}
 function closeMenu(){document.getElementById('burger').classList.remove('open');document.getElementById('mobileMenu').classList.remove('open');}
 document.addEventListener('click',function(e){var h=document.querySelector('header');if(h&&!h.contains(e.target))closeMenu();});window.toggleFaq=function(btn){var item=btn.parentElement;if(!item)return;var isOpen=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(el){el.classList.remove('open');});if(!isOpen){item.classList.add('open');}}</script>
-<script src="https://app-staging.noosphere.inc/widget.js" data-agent="metal-avikom-com-ua-ddabd498"></script>
 <script>function toggleFbMenu(){
   var menu=document.getElementById('fbMenu');
   var btn=document.getElementById('fbToggle');
